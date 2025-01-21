@@ -1,5 +1,4 @@
 <html><body>
-<!--StartFragment--><html><head></head><body><h1>Naming Conventions</h1>
 <p>This document outlines the naming conventions used for variables, function blocks (FB), and constants in the Sysmac Studio library. Consistent naming ensures clarity, readability, and ease of maintenance.</p>
 <h2>General Rules</h2>
 <ul>
