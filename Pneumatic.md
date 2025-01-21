@@ -1,0 +1,51 @@
+# Test visu FB
+```mermaid
+%%{init: {"theme": "forest"}}%%
+
+block-beta
+block
+    columns 2
+    myDB:2
+    Enabled:1
+    ENO:1
+    Name:1
+    ErrorID:1
+    aaa:1 space
+    bbb:1 space
+    space ccc:1
+end
+```
+
+| Name                 | Direction | Type            | Edge Detection | Default Value | Initial State | Description                                    |
+|----------------------|-----------|-----------------|----------------|---------------|--------------|------------------------------------------------|
+| ENO                 | Output    | BOOL            | No Edge        | False         | False        | Indicates the output enable signal             |
+| My_Pneumatic        | In/Out    | OBJ\PNEUMATIC   | No Edge        | False         | False        | Represents the pneumatic object                |
+| Activate            | Input     | BOOL            | No Edge        | False         | False        | Activates the cylinder                         |
+| Enabled             | Input     | BOOL            | No Edge        | False         | False        | Checks if the cylinder is mounted on the machine |
+| Error               | Output    | BOOL            | No Edge        | False         | False        | Indicates a misconfiguration or misuse         |
+| TimeMax             | Input     | TIME            | No Edge        | T#0S          | False        | False        | Maximum allowed moving time                   |
+| Cmd_Out             | In/Out    | BOOL            | No Edge        | False         | False        | Command to move the cylinder to the OUT position |
+| Cpt_Out_Mounted     | Input     | BOOL            | No Edge        | False         | False        | Indicates if the OUT position sensor is mounted |
+| Cpt_Out             | Input     | BOOL            | No Edge        | False         | False        | Signal from the OUT position sensor            |
+| Time_Out            | Input     | TIME            | No Edge        | False         | False        | Time to move to the OUT position without sensor |
+| Cmd_In              | In/Out    | BOOL            | No Edge        | False         | False        | Command to move the cylinder to the IN position |
+| Cpt_In_Mounted      | Input     | BOOL            | No Edge        | False         | False        | Indicates if the IN position sensor is mounted  |
+| Cpt_In              | Input     | BOOL            | No Edge        | False         | False        | Signal from the IN position sensor             |
+| Time_In             | Input     | TIME            | No Edge        | False         | False        | Time to move to the IN position without sensor  |
+| Commissioning       | Input     | BOOL            | No Edge        | False         | False        | Puts the cylinder in commissioning mode         |
+
+
+```bash
+Project/
+├── src/
+│   ├── main/
+│   │   ├── App.java
+│   │   ├── Utils.java
+│   │   └── config/
+│   │       └── settings.json
+│   ├── test/
+│   │   └── AppTest.java
+├── README.md
+├── .gitignore
+└── pom.xml
+```
