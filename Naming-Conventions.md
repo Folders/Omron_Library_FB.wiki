@@ -36,8 +36,8 @@
 </li>
 <li>Example:
 <ul>
-<li><code>Conveyor_Control_Start</code></li>
-<li><code>Pump_Monitor_Status</code></li>
+<li><code>Pneu_Config_SimpleActing</code></li>
+<li><code>Pneu_GoOut</code></li>
 </ul>
 </li>
 </ul>
