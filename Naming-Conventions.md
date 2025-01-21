@@ -70,18 +70,13 @@ Structures in Sysmac Studio should be organized to ensure clarity and align with
 |                    | Msg              | OBJ/Pneumatic_Message  | Alarms                                                                     |
 | Pneumatic_Command  | GoOut            | BOOL                   | "Flank" order to go OUT                                                    |
 |                    | GoIn             | BOOL                   | "Flank" order to go IN                                                     |
-| Pneumatic_Config   | SingleActing     | BOOL                   | Single-acting cylinders with one input to go OUT and a spring to return IN |
-|                    | DoubleActing     | BOOL                   | Double-acting cylinders use the force of air to move                       |
-|                    | AsSensorOut      | BOOL                   | Cylinder is equipped with OUT position sensor                              |
+|                    | ...              | ...                    | ...                                                                        |
+| Pneumatic_Config   | AsSensorOut      | BOOL                   | Cylinder is equipped with OUT position sensor                              |
 |                    | AsSensorIn       | BOOL                   | Cylinder is equipped with IN position sensor                               |
-|                    | OrderByFlank     | BOOL                   | Order is given by "flank"                                                  |
-|                    | OrderByCoil      | BOOL                   | Order is given by "coil"                                                   |
+|                    | ...              | ...                    | ...                                                                        |
 | Pneumatic_Status   | IsOut            | BOOL                   | Cylinder is OUT                                                            |
 |                    | IsIn             | BOOL                   | Cylinder is IN                                                             |
-|                    | Fault            | BOOL                   | Cylinder in fault                                                          |
-|                    | SensorOut        | BOOL                   | Sensor feedback for cylinder is in position OUT                            |
-|                    | SensorIn         | BOOL                   | Sensor feedback for cylinder is in position IN                             |
-|                    | Active           | BOOL                   | Cylinder is active                                                         |
+|                    | ...              | ...                    | ...                                                                        |
 | Pneumatic_Message  | MultiOrder       | BOOL                   | Cylinder receives "Flank" and "Coil" orders                                |
 |                    | TooMuchTimeToOut | BOOL                   | Cylinder took too much time to go to OUT position                          |
 |                    | TooMuchTimeToIn  | BOOL                   | Cylinder took too much time to go to IN position                           |
