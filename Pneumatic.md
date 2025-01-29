@@ -9,18 +9,46 @@ The function blocks (FB) included in this library serve different purposes:
 
 
 ## Bloc Diagram
-``` mermaid
-graph TD;
-    A[PNEUMATIC] ;|Cfg| B[Configuration Blocks]
-    A ;|Cmd| C[Command Blocks]
-    A --&gt;|Sta| D[Status Monitoring]
-    A --&gt;|Msg| E[Error Handling]
-    B --&gt;|Configures| F[Pneu_Config_Cylinder_SimpleActing]
-    B --&gt;|Configures| G[Pneu_Config_Cylinder_DoubleActing]
-    B --&gt;|Configures| H[Pneu_Config_Valve]
-    C --&gt;|Sends order| I[Pneu_GoOut]
-    C --&gt;|Sends order| J[Pneu_GoIn]
-    C --&gt;|Sends order| K[Pneu_Coil]
+
+```mermaid
+%%{
+    init: {
+        'theme':'neutral',
+        'class': {
+          'hideEmptyMembersBox': 'true'
+        }
+    }
+}%%
+
+classDiagram
+
+class Pneu_Config_Cylinder_SimpleActing
+Pneu_Config_Cylinder_SimpleActing : +bool IsIn
+Pneu_Config_Cylinder_SimpleActing : +bool IsOut
+Pneu_Config_Cylinder_SimpleActing : +bool Commissioning
+Pneu_Config_Cylinder_SimpleActing : +goIn(bool)
+Pneu_Config_Cylinder_SimpleActing : +goOut(bool)
+
+class Pneu_Config_Cylinder_DoubleActing
+Pneu_Config_Cylinder_DoubleActing : +bool IsIn
+Pneu_Config_Cylinder_DoubleActing : +bool IsOut
+Pneu_Config_Cylinder_DoubleActing : +bool Commissioning
+Pneu_Config_Cylinder_DoubleActing : +goIn(bool)
+Pneu_Config_Cylinder_DoubleActing : +goOut(bool)
+
+class Pneu_Config_Valve
+Pneu_Config_Valve : +bool IsIn
+Pneu_Config_Valve : +bool IsOut
+Pneu_Config_Valve : +bool Commissioning
+Pneu_Config_Valve : +goIn(bool)
+Pneu_Config_Valve : +goOut(bool)
+
+    Pneu_Config_Cylinder_SimpleActing <..> PNEUMATIC
+    Pneu_Config_Cylinder_DoubleActing <..> PNEUMATIC
+    Pneu_Config_Valve <..> PNEUMATIC
+    PNEUMATIC <-- Pneu_GoIn
+    PNEUMATIC <-- Pneu_GoOut
+    PNEUMATIC <-- Pneu_Coil
 ```
 
 ## Structure
@@ -28,33 +56,33 @@ General structure
 ``` 
 PNEUMATIC
 ├── Cfg
-│       ├── Done (BOOL)              Configuration is done
-│       ├── SingleActing (BOOL)      Single-acting cylinders
-│       ├── DoubleActing (BOOL)      Double-acting cylinders
-│       ├── AsSensorOut (BOOL)       OUT position sensor
-│       ├── AsSensorIn (BOOL)        IN position sensor
-│       ├── OrderByFlank (BOOL)      Order by "flank"
-│       └── OrderByCoil (BOOL)       Order by "coil"
+│    ├── Done (BOOL)              Configuration is done
+│    ├── SingleActing (BOOL)      Single-acting cylinders
+│    ├── DoubleActing (BOOL)      Double-acting cylinders
+│    ├── AsSensorOut (BOOL)       OUT position sensor
+│    ├── AsSensorIn (BOOL)        IN position sensor
+│    ├── OrderByFlank (BOOL)      Order by "flank"
+│    └── OrderByCoil (BOOL)       Order by "coil"
 ├── Cmd
-│       ├── GoOut (BOOL)             "Flank" order to go OUT
-│       ├── GoIn (BOOL)              "Flank" order to go IN
-│       └── Output (BOOL)            "Coil" order
+│    ├── GoOut (BOOL)             "Flank" order to go OUT
+│    ├── GoIn (BOOL)              "Flank" order to go IN
+│    └── Output (BOOL)            "Coil" order
 ├── Sta
-│       ├── Enabled (BOOL)           Cylinder is used
-│       ├── Ready (BOOL)             Cylinder is ready to work
-│       ├── IsOut (BOOL)             Cylinder is OUT
-│       ├── IsIn (BOOL)              Cylinder is IN
-│       ├── Fault (BOOL)             Cylinder in fault
-│       ├── SensorOut (BOOL)         OUT position sensor feedback
-│       ├── SensorIn (BOOL)          IN position sensor feedback
-│       ├── Commissioning (BOOL)     Commissioning mode
-│       ├── MovingIn (BOOL)          Cylinder is moving IN
-│       └── MovingOut (BOOL)         Cylinder is moving OUT
+│    ├── Enabled (BOOL)           Cylinder is used
+│    ├── Ready (BOOL)             Cylinder is ready to work
+│    ├── IsOut (BOOL)             Cylinder is OUT
+│    ├── IsIn (BOOL)              Cylinder is IN
+│    ├── Fault (BOOL)             Cylinder in fault
+│    ├── SensorOut (BOOL)         OUT position sensor feedback
+│    ├── SensorIn (BOOL)          IN position sensor feedback
+│    ├── Commissioning (BOOL)     Commissioning mode
+│    ├── MovingIn (BOOL)          Cylinder is moving IN
+│    └── MovingOut (BOOL)         Cylinder is moving OUT
 └── Msg
-         ├── MultiOrder (BOOL)        Both "Flank" and "Coil" orders received
-         ├── TimeoutGoIn (BOOL)       Too much time to move IN
-         ├── TimeoutGoOut (BOOL)      Too much time to move OUT
-         └── TooMuchConfig (BOOL)     More than one config block
+     ├── MultiOrder (BOOL)        Both "Flank" and "Coil" orders received
+     ├── TimeoutGoIn (BOOL)       Too much time to move IN
+     ├── TimeoutGoOut (BOOL)      Too much time to move OUT
+     └── TooMuchConfig (BOOL)     More than one config block
 ```
 
 ## Precautions for Correct Use
@@ -64,6 +92,9 @@ PNEUMATIC
 * Use commissioning mode to test movements before integrating into a final system.</li>
 * Set appropriate timeouts to prevent overuse of air pressure.</li>
 
+> [!WARNING]
+> The commissioning order will disabled all order from `Pneu_GoIn`, `Pneu_GoOut` and `Pneu_Coil`.
+> All order will be accepted only from the structure or the IAG.
 
 ## IAG
 Insert image of available IAGs here
