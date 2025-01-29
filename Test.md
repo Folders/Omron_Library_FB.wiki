@@ -1,3 +1,50 @@
+# Bloc Diagram
+
+```mermaid
+%%{
+    init: {
+        'theme':'neutral',
+        'class': {
+          'hideEmptyMembersBox': 'true'
+        }
+    }
+}%%
+
+classDiagram
+
+
+class Pneu_Config_Cylinder_SimpleActing
+Pneu_Config_Cylinder_SimpleActing : +bool IsIn
+Pneu_Config_Cylinder_SimpleActing : +bool IsOut
+Pneu_Config_Cylinder_SimpleActing : +bool Commissioning
+Pneu_Config_Cylinder_SimpleActing : +goIn(bool)
+Pneu_Config_Cylinder_SimpleActing : +goOut(bool)
+
+
+class Pneu_Config_Cylinder_DoubleActing
+Pneu_Config_Cylinder_DoubleActing : +bool IsIn
+Pneu_Config_Cylinder_DoubleActing : +bool IsOut
+Pneu_Config_Cylinder_DoubleActing : +bool Commissioning
+Pneu_Config_Cylinder_DoubleActing : +goIn(bool)
+Pneu_Config_Cylinder_DoubleActing : +goOut(bool)
+
+
+class Pneu_Config_Valve
+Pneu_Config_Valve : +bool IsIn
+Pneu_Config_Valve : +bool IsOut
+Pneu_Config_Valve : +bool Commissioning
+Pneu_Config_Valve : +goIn(bool)
+Pneu_Config_Valve : +goOut(bool)
+
+
+    Pneu_Config_Cylinder_SimpleActing <..> PNEUMATIC
+    Pneu_Config_Cylinder_DoubleActing <..> PNEUMATIC
+    Pneu_Config_Valve <..> PNEUMATIC
+    PNEUMATIC <-- Pneu_GoIn
+    PNEUMATIC <-- Pneu_GoOut
+    PNEUMATIC <-- Pneu_Coil
+```
+
 # Test visu FB
 ```mermaid
 %%{init: {"theme": "forest"}}%%
