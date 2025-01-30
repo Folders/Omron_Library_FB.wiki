@@ -49,6 +49,7 @@ Pneu_Config_Valve : +goOut(bool)
     PNEUMATIC <-- Pneu_GoIn
     PNEUMATIC <-- Pneu_GoOut
     PNEUMATIC <-- Pneu_Coil
+    PNEUMATIC <-- Pneu_Interlock
 ```
 
 ## Structure
@@ -64,9 +65,11 @@ PNEUMATIC
 │    ├── OrderByFlank (BOOL)      Order by "flank"
 │    └── OrderByCoil (BOOL)       Order by "coil"
 ├── Cmd
-│    ├── GoOut (BOOL)             "Flank" order to go OUT
 │    ├── GoIn (BOOL)              "Flank" order to go IN
-│    └── Output (BOOL)            "Coil" order
+│    ├── GoOut (BOOL)             "Flank" order to go OUT
+│    ├── Output (BOOL)            "Coil" order
+│    ├── Interlock_In (BOOL)      Interlock IN movement
+│    └── Interlock_Out (BOOL)     Interlock OUT movement
 ├── Sta
 │    ├── Enabled (BOOL)           Cylinder is used
 │    ├── Ready (BOOL)             Cylinder is ready to work
@@ -78,6 +81,8 @@ PNEUMATIC
 │    ├── Commissioning (BOOL)     Commissioning mode
 │    ├── MovingIn (BOOL)          Cylinder is moving IN
 │    └── MovingOut (BOOL)         Cylinder is moving OUT
+│    ├── Interlocked_In (BOOL)    Movement IN are interlocked
+│    └── Interlocked_Out (BOOL)   Movement OUT are interlocked
 └── Msg
      ├── MultiOrder (BOOL)        Both "Flank" and "Coil" orders received
      ├── TimeoutGoIn (BOOL)       Too much time to move IN
@@ -110,6 +115,7 @@ Insert image of available IAGs here
 | Pneu_GoOut | Moves the cylinder OUT. |
 | Pneu_GoIn | Moves the cylinder IN. |
 | Pneu_Coil | Controls the cylinder as a coil. |
+| Pneu_Interlock | Manages movement interlocking for pneumatic cylinders. |
 
 ***
 
@@ -368,6 +374,49 @@ This function block controls the pneumatic cylinder in **coil mode**, maintainin
 - Ensure that `Enable` is properly set to control activation behavior.
 - The `Order` input should be managed carefully to avoid unexpected cylinder movement.
 - Verify the pneumatic configuration before applying the **coil mode** to avoid conflicts with other control methods.
+
+***
+
+## Pneu_Interlock
+Manages movement **interlocking** for pneumatic cylinders.
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+block-beta
+block
+    columns 2
+    MyPneu:2
+    Enterlock:1
+    Interlocked:1
+    Movement:1 space
+    Disabled:1 space
+end
+```
+
+### Variables
+| Name | In/Out | Data Type | Description |
+|------|--------|-----------|-------------|
+| MyPneu | In/Out | OBJ\PNEUMATIC | Reference to pneumatic object |
+| Interlock | Input | BOOL | Interlock order |
+| Interlocked | Output | BOOL | Movements are interlocked |
+| Movement | Input | OBJ\ePneu_Interlock | Movement selection |
+| Disabled | Input | BOOL | Disabled interlock function in commissioning |
+
+### Function
+This function block manages the **interlocking** of pneumatic cylinder movements.  
+- If `Interlock` is set to `TRUE`, the movements order are **blocked**, and `Interlocked` becomes `TRUE`.  
+- The `Movement` input defines which motions are controlled by the interlock, it can be **GoIn**, **GoOut** and **Both**.  
+- The `Disabled` input allows **bypassing** the interlock function during commissioning.  
+- The `MyPneu` reference ensures correct linkage to the pneumatic system.
+
+> [!TIP]  
+> You can use multiple instances of **Pneu_Interlock** for the same cylinder if different interlock levels are needed.  
+> For example, if a **process interlock** is already in place, you can add a **higher-level interlock** for safety purposes.
+
+### Precautions for Correct Use
+- Ensure that the `Interlock` logic is properly implemented to avoid unintended movement restrictions.
+- Use `Disabled` only during **commissioning** to prevent interference in normal operations.
+- Validate the `Movement` selection to ensure correct interlocking behavior.
 
 ***
 
