@@ -59,6 +59,7 @@ Structures in Sysmac Studio should be organized to ensure clarity and align with
 - **Cfg**: Contains the configuration of the object, generally static.
 - **Sta**: Reflects the current status of the object, including feedback.
 - **Msg**: Includes alarms related to the object.
+- **Xch**: Contains variables for inter-block commands, distinct from user or IAG-generated commands. Must be not used by user !
 
 ## Example of Structure Organization
 
@@ -68,6 +69,7 @@ Structures in Sysmac Studio should be organized to ensure clarity and align with
 |                    | Cmd              | OBJ/Pneumatic_Command  | Command                                                                    |
 |                    | Sta              | OBJ/Pneumatic_Status   | Status                                                                     |
 |                    | Msg              | OBJ/Pneumatic_Message  | Alarms                                                                     |
+|                    | Xch              | OBJ/Pneumatic_Exchange | Private                                                                    |
 | Pneumatic_Command  | GoOut            | BOOL                   | "Flank" order to go OUT                                                    |
 |                    | GoIn             | BOOL                   | "Flank" order to go IN                                                     |
 |                    | ...              | ...                    | ...                                                                        |
