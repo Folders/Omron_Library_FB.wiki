@@ -34,14 +34,18 @@ class Buzzer_Config
 Buzzer_Config: +bool Commissioning
 Buzzer_Config: +Buzzer(bool)
 
+class Buzzer_Config_Slave
+Buzzer_Config_Slave: +bool Commissioning
+Buzzer_Config_Slave: +Master(BUZZER)
 
     Buzzer_Config <..> BUZZER
+    Buzzer_Config_Slave <..> BUZZER
+    Buzzer_Config-->Buzzer_Config_Slave
     BUZZER<-- Buzzer_Continus
-    BUZZER<-- Buzzer_2s
-    BUZZER<-- Buzzer_1s
-    BUZZER<-- Buzzer_3beep_Long
-    BUZZER<-- Buzzer_3beep_Short
+    BUZZER<-- Buzzer_Xs
+    BUZZER<-- Buzzer_3beep_x
     BUZZER<-- Buzzer_UserEffect
+
 ```
 
 ## Structure
@@ -60,39 +64,15 @@ BUZZER
 
 ```
 
-## Precautions for Correct Use
+### **Precautions for Correct Use**  
 
-To ensure proper and safe operation of the **BUZZER** object, follow these precautions:
-
-1. **Priority Management**  
-   - Assign distinct `Rank` values for different sound effects to avoid unexpected interruptions.  
-   - Lower `Rank` values take precedence, which means a **high-priority sound** should have a **lower `Rank` number**.  
-
-2. **Sensor Integration**  
-   - Make sure that the `Sensor_Lock` is correctly managed to prevent false activations from external sensors.  
-   - When `Sensor_Run` is used, verify that the sensor logic is correctly configured to avoid continuous or unintended buzzing.  
-
-3. **Commissioning Mode**  
-   - Use commissioning mode only during system setup or maintenance.  
-   - In commissioning mode, sound commands may not follow the usual priority rules, which can cause confusion if left active during normal operation.  
-
-4. **Master-Slave Link**  
-   - When using the **Buzzer_Link** component, confirm that the `Rank` assignments are consistent across both buzzers.  
-   - Ensure the **Master Buzzer** can correctly override the **Slave Buzzer**'s effects when required.  
-
-5. **Electrical Considerations**  
-   - Ensure the buzzer output is correctly wired and meets the voltage/current specifications.  
-   - Regularly check the buzzer hardware to avoid mechanical wear or electrical faults.  
-
-6. **Concurrent Effect Requests**  
-   - Avoid sending multiple sound requests simultaneously to prevent sound overlaps or erratic operation.  
-   - If multiple effects are needed, use the priority mechanism to manage the activation order.  
-
-7. **System Responsiveness**  
-   - If sound effects are not activating as expected, verify that the **BUZZER** object's `Enabled` and `Ready` statuses are correctly set.  
-   - Monitor system logs for messages indicating sensor lock conditions or command conflicts.  
-
-By following these precautions, the **BUZZER** object will operate reliably and provide consistent sound signals in your system.
+- **Priority Management**: Assign distinct `Rank` values to avoid interruptions. Lower `Rank` values take precedence.  
+- **Sensor Integration**: Ensure `Sensor_Lock` and `Sensor_Run` are correctly configured to prevent false activations.  
+- **Commissioning Mode**: Use only for setup or maintenance; it may bypass priority rules.  
+- **Master-Slave Link**: Keep `Rank` values consistent and ensure the **Master Buzzer** can override the **Slave Buzzer**.  
+- **Electrical Considerations**: Verify wiring, voltage, and regularly check for wear or faults.  
+- **Concurrent Requests**: Prevent overlapping sounds by managing activation order via priority.  
+- **System Responsiveness**: Check `Enabled` and `Ready` statuses if effects don’t activate; monitor logs for conflicts.  
 
 
 > [!WARNING]
@@ -364,4 +344,15 @@ end
 ***
 
 # Sample Programming
-ToDo
+
+The configuration of buzzers are:
+![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/buzzer/config.png)
+
+
+Theses effectes affect **General** AND **Zone1**:
+![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/buzzer/general.png)
+
+
+And these sound will be apply only on **Zone1**:
+![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/buzzer/zone1.png)
+
