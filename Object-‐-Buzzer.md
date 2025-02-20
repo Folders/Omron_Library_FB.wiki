@@ -82,6 +82,9 @@ BUZZER
 Insert image of available IAGs here
 
 ***
+
+# Function and Function Blocks (FB)
+
 | **Function Block**        | **Category** | **Description**                                                                                     |
 |----------------------------|-------------|-----------------------------------------------------------------------------------------------------|
 | **Buzzer_Config**           | Configuration | Configures the buzzer, enabling or disabling operation and setting commissioning mode.               |
