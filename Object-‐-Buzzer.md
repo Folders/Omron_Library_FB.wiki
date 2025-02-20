@@ -10,7 +10,6 @@ This structure allows flexible and efficient sound signaling for various applica
 The key features are :
 - **Configurable Sound Effects**: 1s, 2s, 10ms, continuous, 3-beep, and more.  
 - **Priority Management**: Effects with a lower `Rank` override those with a higher rank.  
-- **Master-Slave Synchronization**: The **Buzzer_Link** component can synchronize sound patterns between two buzzers.  
 - **Commissioning Mode**: Enables simplified testing and calibration during system setup.  
 
 The **BUZZER** object provides a clear and reliable method to manage sound signals, ensuring that high-priority notifications are not masked by lower-priority sounds.
@@ -95,8 +94,7 @@ Insert image of available IAGs here
 | **Buzzer_10ms**             | Effect        | Emits a **10-millisecond sound** if the **`Rank`** allows it.                                        |
 | **Buzzer_3Beep_Short**      | Effect        | Generates **3 beeps of 0.5s** each over **5 seconds**.                                               |
 | **Buzzer_3Beep_Long**       | Effect        | Generates **3 beeps of 0.5s** each over **10 seconds**.                                              |
-| **Buzzer_UserEffect**       | Effect        | Reproduces the **ON/OFF pattern** of the **`Sound`** input as long as **`Active`** is `TRUE`.         |
-| **Buzzer_Link**             | Synchronization | Connects two buzzer objects, forwarding commands from the **Master Buzzer** to the **Slave Buzzer** if the **Master's Rank** has priority. |
+| **Buzzer_UserEffect**       | Effect        | Reproduces the **ON/OFF pattern** of the **`Sound`** input as long as **`Active`** is `TRUE`.        |
 
 ***
 
