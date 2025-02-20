@@ -98,13 +98,6 @@ Insert image of available IAGs here
 | **Buzzer_UserEffect**       | Effect        | Reproduces the **ON/OFF pattern** of the **`Sound`** input as long as **`Active`** is `TRUE`.         |
 | **Buzzer_Link**             | Synchronization | Connects two buzzer objects, forwarding commands from the **Master Buzzer** to the **Slave Buzzer** if the **Master's Rank** has priority. |
 
----
-
-**Notes:**  
-- All **effect blocks** require the **`Rank`** input for **priority management**.  
-- The **priority system** ensures that **lower `Rank` values** represent **higher-priority effects**.  
-- Use **Buzzer_UserEffect** for **custom sound patterns** based on user-defined **`Sound`** input signals.  
-
 ***
 
 ## Buzzer_Config
