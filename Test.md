@@ -116,3 +116,23 @@ Caution :
 Important : 
 > [!IMPORTANT]  
 > Read the contribution guideline before adding a pull request.
+
+
+# Color test
+<span style="color:blue">some *This is Blue italic.* text</span>
+
+$${\color{red}Rouge}$$
+${\color{green}Vert}$
+{\color{yellow}Jaune}
+
+
+${\color{navy}Navy}$
+
+🔴 red: +5V
+🟠 orange: +3.3V
+⚫ black: ground
+⚪ white: ground (pull-down)
+🟣 purple: I2C signal
+🟢 green: clock signal
+🟡 yellow: WS2812 signal
+🔵 blue: resistor bridge (analogue) input
