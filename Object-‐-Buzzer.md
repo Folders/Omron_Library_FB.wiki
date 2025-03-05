@@ -63,7 +63,7 @@ BUZZER
 
 ```
 
-### **Precautions for Correct Use**  
+## **Precautions for Correct Use**  
 
 - **Priority Management**: Assign distinct `Rank` values to avoid interruptions. Lower `Rank` values take precedence.  
 - **Sensor Integration**: Ensure `Sensor_Lock` and `Sensor_Run` are correctly configured to prevent false activations.  
