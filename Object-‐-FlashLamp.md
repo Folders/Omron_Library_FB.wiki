@@ -73,6 +73,14 @@ FlashLamp_Config_RGB: ↦ bool Green
 FlashLamp_Config_RGB: ↦ bool Blue
 FlashLamp_Config_RGB: ⇆ MyFlashLamp(FLASHLAMP)
 
+
+class FlashLamp_Config_BNI_Nstacks
+FlashLamp_Config_BNI_Nstacks: ⇥ bool Commissioning
+FlashLamp_Config_BNI_Nstacks: ↦ BYTE[0..1] Output
+FlashLamp_Config_BNI_Nstacks: ⇆ MyFL_Up(FLASHLAMP)
+FlashLamp_Config_BNI_Nstacks: ⇆ MyFL_Middle(FLASHLAMP)
+FlashLamp_Config_BNI_Nstacks: ⇆ MyFL_Low(FLASHLAMP)
+
 namespace WithLevel {
 
     class FlashLamp_Config_Modlight_Nstacks{
@@ -112,6 +120,7 @@ FL_ColorEffect: ⇆ MyFlashLamp(FLASHLAMP)
 
     FlashLamp_Config_XVU <..> FLASHLAMP
     FlashLamp_Config_RGB <..> FLASHLAMP
+    FlashLamp_Config_BNI_Nstacks<..> FLASHLAMP
     FlashLamp_Config_Modlight_Nstacks <..> FLASHLAMP
 
     FlashLamp_Link  <--  FlashLamp_Config_XVU
