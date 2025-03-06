@@ -171,7 +171,10 @@ FLASHLAMP
 > - Lower priority effects on different stacks will be overridden when a higher priority level effect is active.
 
 ## IAG
-Insert image of available IAGs here
+
+Here is the test screen for flash lamps with the different possible actions.
+In commissioning mode, it is possible to take control of the color and effect selection on the IAG:
+![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/flashlamp/IAG.png)
 
 ***
 
@@ -568,8 +571,21 @@ This FB allows for **real-time visualization** of progress levels using stacked 
 - Always test effect priority and transitions in commissioning mode before full operation.
 
 > [!WARNING]  
-> The **FlashLamp_Level** function only works with **FlashLamp_Config_Modlight**.  
-> - Ensure that it is applied to the **first stack** of the module.  
-> - If the level effect has a **higher priority**, it will be activated and will **disable all other stacks**.  
-> - Lower priority effects on different stacks will be overridden when a higher priority level effect is active.  
-> - **Both MyFL_Stack1 and MyFL_Stack2 must be properly configured** for correct operation.  
+> The **FlashLamp_Level** function only works with **FlashLamp_Config_Modlight**.
+> - Ensure that it is applied to the **first stack** of the module.
+> - If the level effect has a **higher priority**, it will be activated and will **disable all other stacks**.
+> - Lower priority effects on different stacks will be overridden when a higher priority level effect is active.
+> - **Both MyFL_Stack1 and MyFL_Stack2 must be properly configured** for correct operation.
+
+***
+
+# Sample Programming
+
+An example of a flash lamp configuration, with the choice of the number of elements. There is also a link between stack 3 and 4:
+![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/flashlamp/config.png)
+
+Here is an example of effect application:
+![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/flashlamp/apply.png)
+
+And an example of level application:
+![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/flashlamp/level.png)
