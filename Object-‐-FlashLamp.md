@@ -177,17 +177,31 @@ Insert image of available IAGs here
 
 # Function and Function Blocks (FB)
 
-| **Function Block**        | **Category** | **Description**                                                                                     |
-|----------------------------|-------------|-----------------------------------------------------------------------------------------------------|
-| **Buzzer_Config**           | Configuration | Configures the buzzer, enabling or disabling operation and setting commissioning mode.               |
-| **Buzzer_Config_Slave**     | Configuration | Links a **Slave Buzzer** to a **Master Buzzer**, allowing the **Master** to control the **Slave**'s output. |
-| **Buzzer_Continuous**       | Effect        | Generates a continuous sound as long as the **Active** input remains `TRUE`.                         |
-| **Buzzer_1s**               | Effect        | Emits a sound for **1 second** if the **`Rank`** allows it.                                          |
-| **Buzzer_2s**               | Effect        | Generates a **2-second pattern**: **1 second ON**, **1 second OFF**.                                 |
-| **Buzzer_10ms**             | Effect        | Emits a **10-millisecond sound** if the **`Rank`** allows it.                                        |
-| **Buzzer_3Beep_Short**      | Effect        | Generates **3 beeps of 0.5s** each over **5 seconds**.                                               |
-| **Buzzer_3Beep_Long**       | Effect        | Generates **3 beeps of 0.5s** each over **10 seconds**.                                              |
-| **Buzzer_UserEffect**       | Effect        | Reproduces the **ON/OFF pattern** of the **`Sound`** input as long as **`Active`** is `TRUE`.        |
+| **Function Block**           | **Category**     | **Description**                                                                 |
+|-----------------------------|-----------------|-----------------------------------------------------------------------------|
+| **FlashLamp_Config_RGB**     | Configuration   | Configures a flash lamp with **RGB outputs** for independent color control.  |
+| **FlashLamp_Config_XVU**     | Configuration   | Configures a **Schneider Harmony XVUC29P** lamp, controlled via **PWM output**.  |
+| **FlashLamp_Config_BNI_3stacks** | Configuration   | Configures a **Balluff BNI IOL-8xx** lamp with **three-stack control via IO-Link**. |
+| **FlashLamp_Config_Modlight_Nstacks** | Configuration   | Configures a **Murr MODLIGHT60 Pro** lamp with **2 to 5 stack layers** via **IO-Link**. |
+| **FlashLamp_Link**           | Linking         | Synchronizes a **Slave** flash lamp with a **Master**, replicating its effects while respecting priorities. |
+| **FlashLamp_Apply**          | Effect Control  | Applies a **color and effect** to a flash lamp while managing **priority levels**. |
+| **FL_RedSteady**             | Predefined Effect | Activates a **red steady light** if the **Rank** allows it.  |
+| **FL_RedFlashing**           | Predefined Effect | Activates a **red flashing light** if the **Rank** allows it.  |
+| **FL_RedBlinking**           | Predefined Effect | Activates a **red blinking light** if the **Rank** allows it.  |
+| **FL_RedRotating**           | Predefined Effect | Activates a **red rotating light** if the **Rank** allows it.  |
+| **FL_BlueSteady**             | Predefined Effect | Activates a **blue steady light** if the **Rank** allows it.  |
+| **FL_BlueFlashing**           | Predefined Effect | Activates a **blue flashing light** if the **Rank** allows it.  |
+| **FL_BlueBlinking**           | Predefined Effect | Activates a **blue blinking light** if the **Rank** allows it.  |
+| **FL_BlueRotating**           | Predefined Effect | Activates a **blue rotating light** if the **Rank** allows it.  |
+| **FL_GreenSteady**             | Predefined Effect | Activates a **green steady light** if the **Rank** allows it.  |
+| **FL_GreenFlashing**           | Predefined Effect | Activates a **green flashing light** if the **Rank** allows it.  |
+| **FL_GreenBlinking**           | Predefined Effect | Activates a **green blinking light** if the **Rank** allows it.  |
+| **FL_GreenRotating**           | Predefined Effect | Activates a **green rotating light** if the **Rank** allows it.  |
+| **FL_OrangeSteady**             | Predefined Effect | Activates a **orange steady light** if the **Rank** allows it.  |
+| **FL_OrangeFlashing**           | Predefined Effect | Activates a **orange flashing light** if the **Rank** allows it.  |
+| **FL_OrangeBlinking**           | Predefined Effect | Activates a **orange blinking light** if the **Rank** allows it.  |
+| **FL_OrangeRotating**           | Predefined Effect | Activates a **orange rotating light** if the **Rank** allows it.  |
+| **FlashLamp_Level**          | Level Display   | Displays a **progressive filling effect** on a **multi-stack flash lamp** based on a level percentage. 
 
 ***
 
@@ -462,3 +476,100 @@ This FB ensures that only the **highest priority effect** is displayed when mult
 - If an effect is no longer needed, **disable the Active input** to free up priority for other effects.
 - Always test effect priority and transitions in commissioning mode before full operation.
 
+
+***
+
+## FL_ColorEffect (e.g., FL_RedSteady, FL_RedFlashing, FL_RedBlinking, FL_RedRotating, FL_BlueSteady, etc.)
+This group of function blocks provides **predefined color and effect combinations** for flash lamps. These blocks simplify implementation by avoiding manual configuration of color and effect.
+
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+block-beta
+block
+    columns 2
+    MyFlashLamp:2
+    Active:1 ENO:1
+    Rank:1 space
+end
+```
+
+### Variables
+| **Name**    | **In/Out** | **Data Type** | **Comment**                          |
+|-------------|--------|----------------|--------------------------------------------------|
+| **ENO**     | Output | BOOL           | Effect is displayed                             |
+| **MyFlashLamp** | In/Out | OBJ\FLASHLAMP | FL object                                       |
+| **Active**  | Input  | BOOL           | Activate this effect                            |
+| **Rank**    | Input  | USINT          | Priority of this effect (Lower is greater)      |
+
+### Function
+- **Active**: Enables the effect on the flash lamp.
+- **Rank**: Determines priority; the effect with the lowest rank takes precedence.
+- **ENO**: Confirms that the effect is applied based on priority rules.
+- The color and effect are predefined in the function block name, e.g.:
+  - **FL_RedSteady** → Red light, steady effect.
+  - **FL_BlueFlashing** → Blue light, flashing effect.
+
+This FB ensures a **quick and standardized application** of common light effects.
+
+### Precautions for Correct Use
+- Ensure that multiple **FL_ColorEffect** instances do not have the same **Rank** on the same lamp to avoid conflicts.
+- **Rank values** should be within the range **1 to 125**, with **lower values having higher priority**.
+- These blocks are designed for quick deployment—if customization is needed, use **FlashLamp_Apply** instead.
+- Always test effect priority and transitions in commissioning mode before full operation.
+
+
+***
+
+## FlashLamp_Level
+This function block displays a **progressive filling effect** on a **multi-stack flash lamp**, allowing for a **level-based visualization**.
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+block-beta
+block
+    columns 2
+    MyFL_Stack1:2
+    MyFL_Stack2:2
+    Active:1 ENO:1
+    Rank:1 space
+    Progress:1 space
+    ColorFilling:1 space
+    ColorEmpty:1 space
+end
+```
+
+### Variables
+| **Name**    | **In/Out** | **Data Type** | **Comment**                          |
+|-------------|--------|----------------|--------------------------------------------------|
+| **ENO**        | Output | BOOL           | Effect is displayed                             |
+| **MyFL_Stack1** | In/Out | OBJ\FLASHLAMP | Object for stack layer 1                        |
+| **MyFL_Stack2** | In/Out | OBJ\FLASHLAMP | Object for stack layer 2                        |
+| **Active**     | Input  | BOOL           | Activate this effect                            |
+| **Rank**       | Input  | USINT          | Priority of this effect (Lower is greater)      |
+| **Progress**   | Input  | REAL           | Define level in filling mode [0..100%]         |
+| **ColorFilling** | Input | OBJ\eColor    | Color of filled part                           |
+| **ColorEmpty** | Input | OBJ\eColor     | Color of empty part                            |
+
+### Function
+- **Active**: Enables the filling effect.
+- **Rank**: Determines priority; the effect with the lowest rank takes precedence.
+- **Progress**: Defines the percentage of the stacks that should be **filled**.
+- **ColorFilling**: Sets the color of the **filled** part.
+- **ColorEmpty**: Sets the color of the **empty** part.
+- **ENO**: Confirms that the effect is applied based on priority rules.
+
+This FB allows for **real-time visualization** of progress levels using stacked flash lamps.
+
+### Precautions for Correct Use
+- Ensure that multiple **FlashLamp_Level** instances do not have the same **Rank** on the same lamp to avoid conflicts.
+- **Rank values** should be within the range **1 to 125**, with **lower values having higher priority**.
+- If the **Progress** is **0%**, all stacks will be in **ColorEmpty**; if **100%**, all will be in **ColorFilling**.
+- Always test effect priority and transitions in commissioning mode before full operation.
+
+> [!WARNING]  
+> The **FlashLamp_Level** function only works with **FlashLamp_Config_Modlight**.  
+> - Ensure that it is applied to the **first stack** of the module.  
+> - If the level effect has a **higher priority**, it will be activated and will **disable all other stacks**.  
+> - Lower priority effects on different stacks will be overridden when a higher priority level effect is active.  
+> - **Both MyFL_Stack1 and MyFL_Stack2 must be properly configured** for correct operation.  
