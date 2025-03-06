@@ -191,16 +191,57 @@ Insert image of available IAGs here
 
 ***
 
-## Buzzer_Config
-The **Buzzer_Config** function block initializes and configures the **BUZZER** object.  
-It enables the buzzer, sets the commissioning mode if needed, and provides an output for sound activation.  
+## FlashLamp_Config_RGB
+This function block configures a flash lamp with **RGB outputs**. It allows independent control of the **Red, Green, and Blue** light outputs.
 
 ```mermaid
 %%{init: {"theme": "neutral"}}%%
 block-beta
 block
     columns 2
-    MyBuzzer:2
+    MyFlashLamp:2
+    Enable:1 ENO:1
+    Commissioning:1 Output_R:1
+    space Output_G:1
+    space Output_B:1
+end
+```
+
+### Variables
+| **Name**    | **In/Out** | **Data Type** | **Comment**                          |
+|---------------|--------|----------------|----------------------------------|
+| **ENO**       | Output | BOOL           | Config is enabled               |
+| **MyFlashLamp** | In/Out | OBJ\FLASHLAMP | Flash lamp object               |
+| **Enabled**   | Input  | BOOL           | Flash lamp is used              |
+| **Commissioning** | Input | BOOL           | Put object in commissioning      |
+| **Output_R**  | Output | BOOL           | Red light command               |
+| **Output_G**  | Output | BOOL           | Green light command             |
+| **Output_B**  | Output | BOOL           | Blue light command              |
+
+
+### Function
+- **Enabled**: Activates the flash lamp.
+- **Commissioning**: Used to test and calibrate the lamp before normal operation.
+- **Output_R, Output_G, Output_B**: Control the individual **RGB** light outputs.
+
+This FB is specifically designed for **generic RGB configurations**, where three separate outputs control the red, green, and blue light sources.
+
+### Precautions for Correct Use
+- Ensure that the **RGB configuration** is correctly set in the **FlashLamp object** before applying this function block.
+- The **Output_R, Output_G, and Output_B** signals should be connected to the appropriate hardware outputs.
+- Use **Commissioning mode** to verify light activation before full integration.
+
+***
+
+## FlashLamp_Config_XVU
+This function block configures a **Schneider Harmony XVUC29P** flash lamp. The **color and effect** are controlled through a **PWM output**.
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+block-beta
+block
+    columns 2
+    MyFlashLamp:2
     Enable:1 ENO:1
     Commissioning:1 Output:1
 end
@@ -208,28 +249,142 @@ end
 
 ### Variables
 | **Name**    | **In/Out** | **Data Type** | **Comment**                          |
-|-------------|------------|---------------|--------------------------------------|
-| **ENO**     | Output     | BOOL          | Block executed successfully          |
-| **MyBuzzer**| In/Out     | OBJ\BUZZER    | Reference to the **BUZZER** object   |
-| **Enabled** | Input      | BOOL          | Enable or disable the buzzer         |
-| **Commissioning** | Input | BOOL         | Activate commissioning mode          |
-| **Output**  | Output     | BOOL          | Output used to activate the buzzer   |
+|---------------|--------|----------------|----------------------------------|
+| **ENO**       | Output | BOOL           | Config is enabled               |
+| **MyFlashLamp** | In/Out | OBJ\FLASHLAMP | Flash lamp object               |
+| **Enabled**   | Input  | BOOL           | Flash lamp is used              |
+| **Commissioning** | Input | BOOL           | Put object in commissioning      |
+| **Output**    | Output | BOOL           | Output to command lamp          |
 
 ### Function
-- When **Enabled** is `TRUE`, the **Buzzer** is activated and ready to process sound commands.  
-- If **Commissioning** is `TRUE`, the buzzer enters a special mode for testing and calibration.  
-- The **Output** is set to `TRUE` when the buzzer is active.  
-- The **ENO** output indicates whether the configuration has been applied successfully.
+- **Enabled**: Activates the flash lamp.
+- **Commissioning**: Used to test and calibrate the lamp before normal operation.
+- **Output**: Controls the **PWM output** to set the lamp's **color and effect**.
+
+This FB is specifically designed for the **Schneider Harmony XVUC29P** lamp, ensuring proper operation through **PWM-based control**.
 
 ### Precautions for Correct Use
-- Ensure the **MyBuzzer** object is correctly initialized before running this block.  
-- The **Commissioning** mode should only be used for testing purposes, as it bypasses certain safety checks.
+- Ensure that the **XVU configuration** is correctly set in the **FlashLamp object** before applying this function block.
+- The **Output** signal should be connected to a **PWM-compatible output** for proper effect and color control.
+- Use **Commissioning mode** to verify lamp activation before full integration.
 
 ***
 
-## Buzzer_Config_Slave
-The **Buzzer_Config_Slave** function block configures a **Slave Buzzer** object and links it to a **Master Buzzer**.  
-The **Slave Buzzer** will replicate the commands from the **Master Buzzer**, provided the master's effect has a **higher priority** (lower `Rank`).   
+## FlashLamp_Config_BNI_3stacks
+This function block configures a **Schneider Harmony XVUC29P** flash lamp. The **color and effect** are controlled through a **PWM output**.
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+block-beta
+block
+    columns 2
+    MyFL_Up:2
+    MyFL_Middle:2
+    MyFL_Low:2
+    Enable:1 ENO:1
+    Commissioning:1 Output:1
+end
+```
+
+### Variables
+| **Name**    | **In/Out** | **Data Type** | **Comment**                          |
+----------------|--------|-----------------------|-------------------------------------|
+| **ENO**        | Output | BOOL                  | Config is enabled                  |
+| **MyFL_Up**    | In/Out | OBJ\FLASHLAMP         | Upper segment of flash lamp        |
+| **MyFL_Middle**| In/Out | OBJ\FLASHLAMP         | Middle segment of flash lamp       |
+| **MyFL_Low**   | In/Out | OBJ\FLASHLAMP         | Lower segment of flash lamp        |
+| **Enabled**    | Input  | BOOL                  | Flash lamp is used                 |
+| **Commissioning** | Input | BOOL                  | Put object in commissioning         |
+| **Output**     | Output | ARRAY[0..1] OF BYTE   | IO-Link structure                  |
+
+
+### Function
+- **Enabled**: Activates the flash lamp.
+- **Commissioning**: Used to test and calibrate the lamp before normal operation.
+- **Output**: Sends **IO-Link** data to control **color and effect** of the lamp segments.
+
+This FB is specifically designed for **Balluff BNI IOL-8xx** lamps with a **three-stack configuration**.
+
+### Precautions for Correct Use
+- Ensure that the **BNI configuration** is correctly set in the **FlashLamp object** before applying this function block.
+- The **Output** array should be properly mapped to an **IO-Link compatible device**.
+- Each segment (**Upper, Middle, Lower**) must be correctly linked to avoid overlapping controls.
+- Use **Commissioning mode** to verify segment activation before full integration.
+
+***
+
+## FlashLamp_Config_Modlight_Nstacks
+This function block configures a **Murr MODLIGHT60 Pro** flash lamp with **2 to 5 stack layers**. The **color and effect** are controlled through **data on IO-Link (On 24 bytes)**.
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+block-beta
+block
+    columns 2
+    MyFL_Stack5:2
+    MyFL_Stack4:2
+    MyFL_Stack3:2
+    MyFL_Stack2:2
+    MyFL_Stack1:2
+    Enable:1 ENO:1
+    Invert:1 Data01:1
+    Commissioning:1 Data02:1
+    space Data03:1
+    space Data04:1
+    space Data05:1
+    space Data06:1
+    space Data07:1
+    space Data08:1
+    space Data09:1
+    space Data10:1
+    space Data11:1
+    space Data12:1
+end
+```
+
+### Variables
+| **Name**    | **In/Out** | **Data Type** | **Comment**                          |
+----------------|--------|-----------------------|-------------------------------------|
+| **ENO**        | Output | BOOL                  | Config is enabled                  |
+| **MyFL_Stack5** | In/Out | OBJ\FLASHLAMP         | Object for stack layer 5          |
+| **MyFL_Stack4** | In/Out | OBJ\FLASHLAMP         | Object for stack layer 4          |
+| **MyFL_Stack3** | In/Out | OBJ\FLASHLAMP         | Object for stack layer 3          |
+| **MyFL_Stack2** | In/Out | OBJ\FLASHLAMP         | Object for stack layer 2          |
+| **MyFL_Stack1** | In/Out | OBJ\FLASHLAMP         | Object for stack layer 1          |
+| **Enable**     | Input  | BOOL                  | Flash lamp is used                 |
+| **Invert**     | Input  | BOOL                  | Invert output direction            |
+| **Commissioning** | Input | BOOL                  | Put object in commissioning      |
+| **Data01**     | Output | ARRAY[0..1] OF BYTE   | IO-Link output data 1              |
+| **Data02**     | Output | ARRAY[0..1] OF BYTE   | IO-Link output data 2              |
+| **Data03**     | Output | ARRAY[0..1] OF BYTE   | IO-Link output data 3              |
+| **Data04**     | Output | ARRAY[0..1] OF BYTE   | IO-Link output data 4              |
+| **Data05**     | Output | ARRAY[0..1] OF BYTE   | IO-Link output data 5              |
+| **Data06**     | Output | ARRAY[0..1] OF BYTE   | IO-Link output data 6              |
+| **Data07**     | Output | ARRAY[0..1] OF BYTE   | IO-Link output data 7              |
+| **Data08**     | Output | ARRAY[0..1] OF BYTE   | IO-Link output data 8              |
+| **Data09**     | Output | ARRAY[0..1] OF BYTE   | IO-Link output data 9              |
+| **Data10**     | Output | ARRAY[0..1] OF BYTE   | IO-Link output data 10             |
+| **Data11**     | Output | ARRAY[0..1] OF BYTE   | IO-Link output data 11             |
+| **Data12**     | Output | ARRAY[0..1] OF BYTE   | IO-Link output data 12             |
+
+### Function
+- **Enable**: Activates the flash lamp.
+- **Invert**: Inverts the output logic of the stack layers.
+- **Commissioning**: Used to test and calibrate the lamp before normal operation.
+- **Data01 - Data12**: Sends **IO-Link** data to control **color and effect** of the stack layers.
+
+This FB is specifically designed for **Murr MODLIGHT60 Pro** lamps with a **stackable configuration (2 to 5 layers)**.
+
+### Precautions for Correct Use
+- Ensure that the **Modlight configuration** is correctly set in the **FlashLamp object** before applying this function block.
+- The **IO-Link data outputs (Data01 - Data12)** must be correctly mapped to the corresponding stack layers.
+- Each stack must be properly linked in the configuration to prevent control conflicts.
+- Use **Commissioning mode** to verify stack activation before full integration.
+
+***
+
+## FlashLamp_Link
+This function block links a **Master** flash lamp to a **Slave** flash lamp, ensuring that the **Slave** replicates the effect of the **Master** while maintaining priority control.
 
 ```mermaid
 %%{init: {"theme": "neutral"}}%%
@@ -237,209 +392,73 @@ block-beta
 block
     columns 2
     MyMaster:2
-    MyBuzzer:2
+    MySlave:2
     Enable:1 ENO:1
-    space Output:1
 end
 ```
 
 ### Variables
 | **Name**    | **In/Out** | **Data Type** | **Comment**                          |
-|-------------|------------|---------------|--------------------------------------|
-| **ENO**     | Output     | BOOL          | Block executed successfully          |
-| **MyMaster**| In/Out     | OBJ\BUZZER    | Reference to the **Master Buzzer** object |
-| **MyBuzzer**| In/Out     | OBJ\BUZZER    | Reference to the **Slave Buzzer** object |
-| **Enabled** | Input      | BOOL          | Enable or disable the buzzer         |
-| **Output**  | Output     | BOOL          | Output used to activate the buzzer   |
-
+----------------|--------|-----------------------|-------------------------------------|
+| **ENO**     | Output | BOOL           | Link is enabled                          |
+| **MyMaster** | In/Out | OBJ\FLASHLAMP | Check the command of this flash lamp     |
+| **MySlave**  | In/Out | OBJ\FLASHLAMP | And write to this slave flash lamp       |
+| **Enable**  | Input  | BOOL           | Enable the link                          |
 
 ### Function
-- When **Enabled** is `TRUE`, the **Slave Buzzer** is configured and ready to follow commands from the **Master Buzzer**.  
-- If the **Master Buzzer's Rank** is lower (higher priority) than the current effect in the **Slave Buzzer**, the sound command is forwarded.  
-- The **Output** is set to `TRUE` when the buzzer is active.  
-- The **ENO** output indicates whether the configuration has been applied successfully.
+- **Enable**: Activates the link between the Master and Slave flash lamps.
+- **MyMaster**: Reads the effect and priority from the Master flash lamp.
+- **MySlave**: Applies the effect and priority to the Slave flash lamp.
+
+This FB ensures that the **Slave** flash lamp mirrors the state of the **Master**, preventing conflicts and maintaining effect priority.
 
 ### Precautions for Correct Use
-- Ensure the **MyMaster** and **MyBuzzer** objects are correctly initialized and assigned.  
-- Avoid using the same **`Rank`** value across different effect blocks to prevent unpredictable behavior.  
+- Ensure that the **Master flash lamp** is properly configured before enabling the link.
+- The **Slave** flash lamp should not be controlled by another function block while linked to the Master.
+- If multiple FlashLamp_Link instances are used, verify that they do not create conflicting links.
+- Always test the **linking behavior** in commissioning mode before deployment.
 
 ***
 
-## Buzzer_Continus
-The **Buzzer_Continuous** function block activates the buzzer with a **continuous sound** as long as the **Active** input remains `TRUE`.  
-The activation follows the **priority-based system**, where the effect is only triggered if its **`Rank`** is **lower than the currently active effect**.  
+## FlashLamp_Apply
+This function block applies a **color and effect** to a flash lamp while managing **priority levels**. If multiple effects are applied to the same lamp, the one with the **lowest rank value** will be displayed.
 
 ```mermaid
 %%{init: {"theme": "neutral"}}%%
 block-beta
 block
     columns 2
-    MyBuzzer:2
+    MyFlashLamp:2
     Active:1 ENO:1
     Rank:1 space
+    Color:1 space
+    Effect:1 space
 end
 ```
 
 ### Variables
 | **Name**    | **In/Out** | **Data Type** | **Comment**                          |
-|-------------|------------|---------------|--------------------------------------|
-| **ENO**     | Output     | BOOL          | Effect is activated                  |
-| **MyBuzzer**| In/Out     | OBJ\BUZZER    | Reference to the **BUZZER** object   |
-| **Active**  | Input      | BOOL          | Order to start the buzzer            |
-| **Rank**    | Input      | USINT         | Priority of the order (lower number = higher priority) `[1..250]` |
+----------------|--------|-----------------------|-------------------------------------|
+| **ENO**     | Output | BOOL           | Effect is displayed                             |
+| **MyFlashLamp** | In/Out | OBJ\FLASHLAMP | FL object                                       |
+| **Active**  | Input  | BOOL           | Activate this effect                            |
+| **Rank**    | Input  | USINT          | Priority of this effect (Lower is greater) [1..125] |
+| **Color**   | Input  | OBJ\eColor     | Color command of flash lamp                     |
+| **Effect**  | Input  | OBJ\eEffect    | Effect of flash lamp                            |
 
 
 ### Function
-1. When **Active** is set to `TRUE`, the block checks the **`Rank`** value against the **currently active effect**.  
-2. If the **`Rank`** is **lower than the active effect**, the buzzer starts emitting a **continuous sound**.  
-3. The buzzer remains active **as long as the `Active` input is `TRUE`**.  
-4. The **ENO** output turns `TRUE` when the sound is **successfully activated**.  
-5. The effect stops immediately when **`Active` is set to `FALSE`** or if another effect with a **higher priority** is triggered.  
+- **Active**: Enables the specified effect on the flash lamp.
+- **Rank**: Determines priority; the effect with the lowest rank takes precedence.
+- **Color**: Defines the color of the flash lamp.
+- **Effect**: Specifies the lighting effect (steady, flashing, rotating, etc.).
+- **ENO**: Confirms that the effect is applied based on priority rules.
+
+This FB ensures that only the **highest priority effect** is displayed when multiple effects are active.
 
 ### Precautions for Correct Use
-- Do not assign the **same `Rank` value** to multiple effect blocks to avoid unpredictable behavior.  
-- Use **continuous sound** only for applications where a **persistent alarm** is required.  
-- Ensure the **`Rank`** value is set **within the allowed range** **`[1..250]`**.  
-
-***
-
-## Buzzer_Xs
-The **Buzzer_Xs** function block activates the buzzer for a **X-second effect** consisting of:  
-- **X/2 second ON**  
-- **X/2 second OFF**
-
-The effect follows the **priority-based system**, meaning it only activates if its **`Rank`** is **lower than the currently active effect**.  
-
-```mermaid
-%%{init: {"theme": "neutral"}}%%
-block-beta
-block
-    columns 2
-    MyBuzzer:2
-    Active:1 ENO:1
-    Rank:1 space
-end
-```
-
-### Variables
-| **Name**    | **In/Out** | **Data Type** | **Comment**                          |
-|-------------|------------|---------------|--------------------------------------|
-| **ENO**     | Output     | BOOL          | Effect is activated                  |
-| **MyBuzzer**| In/Out     | OBJ\BUZZER    | Reference to the **BUZZER** object   |
-| **Active**  | Input      | BOOL          | Order to start the buzzer            |
-| **Rank**    | Input      | USINT         | Priority of the order (lower number = higher priority) `[1..250]` |
-
-
-### Function
-1. When **Active** is set to `TRUE`, the block checks its **`Rank`** against the **currently active effect**.  
-2. If the **`Rank`** is **lower than the active effect**, the buzzer starts emitting the **X-second pattern**:  
-   - **X/2 second ON** → **X/2 second OFF**  
-3. The **ENO** output turns `TRUE` for the duration of the **X-second cycle**.  
-4. If another effect with a **higher priority** is triggered during this time, the **x-second pattern** is interrupted.  
- 
-
-### Precautions for Correct Use
-- Do not assign the **same `Rank` value** to multiple effect blocks to avoid unpredictable behavior.
-- Ensure the **`Rank`** value is set **within the allowed range** **`[1..250]`**.  
-
-***
-
-## Buzzer_3beep_Short or Buzzer_3beep_Long
-The **Buzzer_3Beep_Short** and **Buzzer_3Beep_Long** function blocks generate a **3-beep pattern** over a specified duration:  
-- **Buzzer_3Beep_Short**: 3 beeps over **5 seconds**.  
-- **Buzzer_3Beep_Long**: 3 beeps over **10 seconds**.  
-
-Each beep lasts **0.5 seconds**, followed by a pause. The effect follows the **priority-based system**, meaning it will only activate if its **`Rank`** is **lower than the currently active effect**.
-
-```mermaid
-%%{init: {"theme": "neutral"}}%%
-block-beta
-block
-    columns 2
-    MyBuzzer:2
-    Active:1 ENO:1
-    Rank:1 space
-end
-```
-
-### Variables
-| **Name**    | **In/Out** | **Data Type** | **Comment**                          |
-|-------------|------------|---------------|--------------------------------------|
-| **ENO**     | Output     | BOOL          | Effect is activated                  |
-| **MyBuzzer**| In/Out     | OBJ\BUZZER    | Reference to the **BUZZER** object   |
-| **Active**  | Input      | BOOL          | Order to start the buzzer            |
-| **Rank**    | Input      | USINT         | Priority of the order (lower number = higher priority) `[1..250]` |
-
-
-### Function
-1. When **Active** is set to `TRUE`, the block checks its **`Rank`** against the **currently active effect**.  
-2. If the **`Rank`** is **lower than the active effect**, the buzzer starts the **3-beep pattern**:  
-   - **0.5 seconds ON** → **pause** → **0.5 seconds ON** → **pause** → **0.5 seconds ON**  
-3. The total cycle duration is **5 seconds for `Buzzer_3Beep_Short`** and **10 seconds for `Buzzer_3Beep_Long`**.  
-4. The **ENO** output remains `TRUE` throughout the cycle.  
-5. If another effect with a **higher priority** is triggered during this time, the **beep sequence is interrupted**.  
- 
-
-### Precautions for Correct Use
-- Do not assign the **same `Rank` value** to multiple effect blocks to avoid unpredictable behavior.
-- Ensure the **`Rank`** value is set **within the allowed range** **`[1..250]`**.  
-
-***
-
-## Buzzer_UserEffect
-The **Buzzer_UserEffect** function block provides a customizable sound pattern based on the **Sound** input signal.  
-The buzzer will **mimic the shape of the `Sound` input** (ON/OFF pattern) as long as **`Active`** is `TRUE` and the **`Rank`** is **lower than the currently active effect**.  
-
-This block allows **flexible, user-defined sound profiles**, making it ideal for applications requiring dynamic or custom alarm patterns.  
-
-```mermaid
-%%{init: {"theme": "neutral"}}%%
-block-beta
-block
-    columns 2
-    MyBuzzer:2
-    Active:1 ENO:1
-    Sound:1 space
-    Rank:1 space
-end
-```
-
-### Variables
-| **Name**    | **In/Out** | **Data Type** | **Comment**                          |
-|-------------|------------|---------------|--------------------------------------|
-| **ENO**     | Output     | BOOL          | Effect is activated                  |
-| **MyBuzzer**| In/Out     | OBJ\BUZZER    | Reference to the **BUZZER** object   |
-| **Active**  | Input      | BOOL          | Order to start the buzzer            |
-| **Sound**   | Input      | BOOL          | Sound shape to play                  |
-| **Rank**    | Input      | USINT         | Priority of the order (lower number = higher priority) `[1..250]` |
-
-### Function
-1. When **Active** is set to `TRUE`, the block checks its **`Rank`** against the **currently active effect**.  
-2. If the **`Rank`** is **lower than the active effect**, the **`Sound`** input signal directly controls the buzzer:  
-   - **Sound = TRUE** → Buzzer ON  
-   - **Sound = FALSE** → Buzzer OFF  
-3. The buzzer **follows the ON/OFF pattern** defined by the **`Sound`** input as long as **`Active`** remains `TRUE`.  
-4. The **ENO** output turns `TRUE` while the effect is active.  
-5. If another effect with a **higher priority** is triggered during this time, the **user-defined pattern is interrupted**.  
- 
-
-### Precautions for Correct Use
-- Do not assign the **same `Rank` value** to multiple effect blocks to avoid unpredictable behavior.
-- The **`Sound` input signal** should not change too rapidly, as the buzzer may have limitations in switching speeds.  
-- Ensure the **`Rank`** value is set **within the allowed range** **`[1..250]`**.  
-
-***
-
-# Sample Programming
-
-The configuration of buzzers are:
-![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/buzzer/config.png)
-
-
-Theses effectes affect **General** AND **Zone1**:
-![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/buzzer/general.png)
-
-
-And these sound will be apply only on **Zone1**:
-![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/buzzer/zone1.png)
+- Ensure that multiple **FlashLamp_Apply** instances do not have the same **Rank** on the same lamp to avoid conflicts.
+- **Rank values** should be within the range **1 to 125**, with **lower values having higher priority**.
+- If an effect is no longer needed, **disable the Active input** to free up priority for other effects.
+- Always test effect priority and transitions in commissioning mode before full operation.
 
