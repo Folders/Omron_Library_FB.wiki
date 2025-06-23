@@ -160,3 +160,34 @@ Once Active goes FALSE, the request is considered finished, and the internal Ran
 - Ensure all status requests write to the same StatusBar instance, so priorities are respected globally.
 
 ***
+
+**Sample
+
+| Enum          | Description                                                                 |
+|---------------|-----------------------------------------------------------------------------|
+| LE_SB_0       | PLC not running                                                             |
+| LE_SB_3       | Starting                                                                    |
+| LE_SB_4       | Ready to start                                                              |
+| LE_SB_5       | Pause - Intervention not possible                                           |
+| LE_SB_6       | Running                                                                     |
+| LE_SB_7       | In the process of stopping                                                  |
+| LE_SB_10      | Preparing to be helded                                                      |
+| LE_SB_11      | Held - Intervention possible                                                |
+| LE_SB_12      | Exiting held - will start soon                                              |
+| LE_SB_13      | Preparing to be paused                                                      |
+| LE_SB_14      | Exiting pause - will start soon                                             |
+| LE_SB_15      | Resetting                                                                   |
+| LE_SB_16      | Finishing the job                                                           |
+| LE_SB_17      | Job finished                                                                |
+| LE_SB_22      | Emergency State, no air in the machine                                      |
+| LE_SB_23      | Safety need to be reset                                                     |
+| LE_SB_24      | Machine not selected - Click on the button top left                         |
+| LE_SB_25      | Stopped, door(s) open, can't initialize                                     |
+| LE_SB_26      | Stopped, initialization possible                                            |
+| LE_SB_27      | Stopped, door(s) open, pneumatic deactivated, can't initialize              |
+| LE_SB_28      | Stopped, door(s) open, no air and pneumatic activated, can't initialize     |
+| LE_SB_29      | Ready to start, first 20 clips will be skipped to analyze the next 20       |
+| LE_SB_30      | Ready to start when door closed or bypass activated                         |
+| LE_SB_31      | Running in semi-automatic                                                   |
+| LE_SB_32      | Running in semi-automatic and waiting to activate next step                 |
+| LE_SB_34      | Emergency State                          
