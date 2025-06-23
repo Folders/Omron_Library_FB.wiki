@@ -27,15 +27,15 @@ Carries the contextual and actionable data to be shown on the HMI.
 Ensures clean arbitration between multiple status updates through prioritization.
 
 - **Rank**: USINT – Current priority level of the status message. Lower values represent higher priority (e.g., 0 = critical error, 255 = minor notice).
-- 
+
 - **Value**: eStatusBar – Enum defining the specific detailed machine state (e.g., MaintenanceMode, WaitingForProduct, ErrorEStop), allowing more granularity than the generic PackML state.
 
 Key Features:
-- 
+
 - 🧠 **Priority-based update logic**: The Rank field prevents low-priority messages from overwriting higher-priority ones, ensuring critical messages persist on screen.
-- 
+
 - 🎨 **Visual signaling**: Through Color, the system can represent states in a user-friendly and intuitive way on HMIs (green = OK, yellow = warning, red = error).
-- 
+
 - 🧾 **Dynamic message switching**: OrderWaiting enables temporary queuing of messages for user interaction or system feedback without disrupting the status flow.
 
 The StatusBar structure allows a flexible, clear, and maintainable representation of machine state information in industrial systems. Combined with the PackML logic, it improves operator awareness, ensures correct priority messaging, and supports clean HMI design.
@@ -89,9 +89,9 @@ The **StatusBar_Config** logic is responsible for converting an internal enumera
 ### Function
 
 - ✅ **Change Detection**: The current machine status value (Xch.Value) is compared to a backup (BackUpValue). This ensures the string is only regenerated when the status has actually changed, preventing redundant HMI updates.
-- 
+
 - 🔤 **Dynamic Text Binding**: If a change is detected, the code dynamically assembles the HMI string tag by concatenating a prefix (LE_StatusBar_Txt_) with the numeric value of the enum (eStatusBar). For example, if Xch.Value = eStatusBar.Warning, and EnumToNum(eStatusBar.Warning) = 4, then the final string would be: LE_StatusBar_Txt_4.
-- 
+
 - 💾 **State Memory**: The new value is stored in BackUpValue for future comparisons, maintaining consistency across cycles.
 
 ### Precautions for Correct Use
@@ -147,20 +147,16 @@ The StatusBar_Request block is used to send a new message request to the status 
 When the input Active is TRUE, the block compares the input Rank with the current priority in MyStatusBar.Xch.Rank. If the new rank is higher priority (numerically lower or equal), the request is accepted.
 
 If accepted:
-- 
+
 -    The block sets the new rank into MyStatusBar.Xch.Rank.
-- 
 -    It updates the Xch.Value field with the requested eNum.
-- 
 -    It updates the Cmd.Color field with the requested Color.
 
 Once Active goes FALSE, the request is considered finished, and the internal Rank is reset to 255, allowing new requests to take over the status bar.
 
 ### Precautions for Correct Use
 - The rank system ensures critical faults override minor warnings.
-- 
 - Use one instance of StatusBar_Request per status condition for clarity and reuse.
-- 
 - Ensure all status requests write to the same StatusBar instance, so priorities are respected globally.
 
 ***
