@@ -69,6 +69,97 @@ This separation ensures:
 - Deterministic transitions
 - Easy debugging and traceability in PLC diagnostics.
 
+
+## Bloc Diagram
+
+```mermaid
+%%{
+    init: {
+        'theme':'neutral',
+        'class': {
+          'hideEmptyMembersBox': 'true'
+        }
+    }
+}%%
+
+classDiagram
+class eState{
+<<enumeration>>
+0: NotStarted
+1: Aborting
+2: Aborted
+3: Clearing
+4: Stopping
+5: Stopped
+6: Resetting
+7: Idle
+8: Starting
+9: Execute
+10: Holding
+11: Held
+12: Unholding
+13: Suspending
+14: Suspended
+15: Unsuspending
+16: Completing
+17: Completed
+20: ErrorState
+}
+
+class State_Config
+State_Config: ⇆ MyState(STATE)
+State_Config: ⇥ bool Use_Aborting
+State_Config: ⇥ bool Use_Clearing
+State_Config: ⇥ bool Use_Resetting
+State_Config: ⇥ bool Use_Starting
+State_Config: ⇥ bool Use_Stopping
+State_Config: ⇥ bool Use_Held
+State_Config: ⇥ bool Use_Holding
+State_Config: ⇥ bool Use_UnHolding
+State_Config: ⇥ bool Use_Suspended
+State_Config: ⇥ bool Use_Suspending
+State_Config: ⇥ bool Use_UnSuspending
+State_Config: ⇥ bool Use_Completing
+State_Config: ⇥ bool Use_Completed
+State_Config: ⇥ bool DisableSuspendToHeld
+
+class State_Summarize
+State_Summarize: ⇆ MySlave(STATE)
+State_Summarize: ⇆ MyMaster(STATE)
+State_Summarize: ⇥ bool Enable
+State_Summarize: ⇥ bool NotUseMaster_Abort
+State_Summarize: ⇥ bool NotUseMaster_Clear
+State_Summarize: ⇥ bool NotUseMaster_Reset
+State_Summarize: ⇥ bool NotUseMaster_Start
+State_Summarize: ⇥ bool NotUseMaster_Stop
+State_Summarize: ⇥ bool NotUseMaster_Hold
+State_Summarize: ⇥ bool NotUseMaster_UnHold
+State_Summarize: ⇥ bool NotUseMaster_Suspend
+State_Summarize: ⇥ bool NotUseMaster_Unsuspend
+State_Summarize: ⇥ bool NotUseMaster_Complete
+State_Summarize: ⇥ bool Interlock_Aborting
+State_Summarize: ⇥ bool Interlock_Clear
+State_Summarize: ⇥ bool Interlock_Reset
+State_Summarize: ⇥ bool Interlock_Start
+State_Summarize: ⇥ bool Interlock_Stop
+State_Summarize: ⇥ bool Interlock_Hold
+State_Summarize: ⇥ bool Interlock_UnHold
+State_Summarize: ⇥ bool Interlock_Suspend
+State_Summarize: ⇥ bool Interlock_Unsuspend
+State_Summarize: ⇥ bool Interlock_Complete
+
+class State_CmdSC
+State_CmdSC: ⇆ MyState(STATE)
+State_CmdSC: ⇥ bool StateComplete
+
+class State_Cmd
+State_CmdSC: ⇆ MyState(STATE)
+State_CmdSC: ⇥ bool StateComplete
+
+
+
+```
+
 ## Structure
 General structure
 ``` 
