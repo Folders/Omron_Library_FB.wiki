@@ -1,30 +1,73 @@
-# Description of object
+# Description of Object
 
-The **STATE** object manages a **machine state system** inspired by the PackML model.
-
-It provides a simplified implementation of PackML while **removing the hierarchical layers of state machines**, making it easier to integrate in PLC programs while keeping a standardized behaviour.
-
-The object centralizes:
-
-- **Commands** requesting state transitions  
-- **Current machine state**  
-- **State validation and diagnostics**
-
-
+The **State** object implements a **state machine based on the PackML model**, adapted for PLC programming.  
+It manages machine states, transitions, and commands in a standardized and deterministic way.
 
 ![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/state/packML.png)
 
-The behaviour of the state machine is defined by the **`State_Config`** function block, which specifies:
+The state machine is composed of three main categories of states:
 
-- Which states are used
-- How the internal state management operates
+| Type | Color | Description |
+|-----|-----|-----|
+| Wait States | Yellow | Stable states where the machine remains until a command is received. |
+| Acting States | Green | Transitional states where the machine performs actions before reaching the next state. |
+| Mixed State | Blue | `Execute` is both stable and active because the machine continues running while waiting for commands. |
 
-State transitions are executed through dedicated **command function blocks**, each corresponding to a PackML transition (for example `StateCmd_Reset`, `StateCmd_Clear`, etc.).
+### Wait States (Yellow)
 
-When the machine is in a **transient state** (such as *Starting*, *Stopping*, or *Resetting*), the **`State_CmdSC`** function block is used to trigger the transition toward the next stable state.
+These states represent **stable operating conditions** of the machine.
 
-Finally, the **`State_Summarize`** function block allows linking a **Master state machine** with one or several **Slave machines**, ensuring consistent state propagation across equipment.
+Examples:
+- `Stopped`
+- `Idle`
+- `Held`
+- `Suspended`
+- `Completed`
+- `Aborted`
 
+The machine **remains in these states until a command is received**.
+Commands (shown in **turquoise** in the diagram) are written into the `State_Command` structure and allow the machine to **leave a wait state**.
+Example transitions:
+- `Start` : `Idle → Starting`
+- `Stop` : `Execute → Stopping`
+- `Abort` : Any state → `Aborting`
+
+### Acting States (Green)
+These states represent **transitional operations** performed by the machine.
+Examples:
+- `Starting`
+- `Stopping`
+- `Resetting`
+- `Holding`
+- `Completing`
+
+While the machine is in an acting state, the PLC logic performs the necessary actions (movement, stopping axes, clearing faults, etc.).
+To leave these states, the **`State_CmdSC` function block** must be triggered.  
+This block sends the **State Complete (SC)** signal which moves the machine to the next wait state.
+
+Example:
+- `Starting → Execute`
+- `Stopping → Stopped`
+
+### Mixed State (Blue)
+`Execute` is a **mixed state**.
+The machine is actively running while also waiting for commands.  
+From this state, multiple commands can be issued:
+- `Hold`
+- `Suspend`
+- `Complete`
+- `Stop`
+- `Abort`
+
+### Commands and Transitions
+Commands are written to the **`State_Command` structure**.
+They allow the machine to **leave wait states and enter the corresponding acting state**.
+Acting states are then completed using the **`State_CmdSC` function block**, which performs the transition to the next stable state.
+
+This separation ensures:
+- Clear distinction between **operator commands** and **machine actions**
+- Deterministic transitions
+- Easy debugging and traceability in PLC diagnostics.
 
 ## Structure
 General structure
