@@ -10,6 +10,10 @@ The object centralizes:
 - **Current machine state**  
 - **State validation and diagnostics**
 
+
+
+![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/state/packML.png)
+
 The behaviour of the state machine is defined by the **`State_Config`** function block, which specifies:
 
 - Which states are used
@@ -28,7 +32,7 @@ General structure
 STATE
 ├── Cfg
 │    ├── Used_Resetting (BOOL)              - State "Resetting" is used
-│    ├── Used_Starting (BOOL)               -  State "Starting" is used
+│    ├── Used_Starting (BOOL)               - State "Starting" is used
 │    ├── Used_Holding (BOOL)                - State "Holding" is used
 │    ├── Used_Held (BOOL)                   - State "Held" is used
 │    ├── Used_UnHolding (BOOL)              - State "UnHolding" is used
@@ -73,22 +77,52 @@ STATE
 │    ├── UnSuspending (BOOL)                - Lock master "UnSuspending" state
 │    └── Completing (BOOL)                  - Lock master "Completing" state
 ├── Value (OBJ\eState)                      - Current state value
-├── IsClearing (BOOL)                       - Clearing state
-├── IsStopped (BOOL)                        - Machine is stopped
-├── IsStarting (BOOL)                       - Machine is starting
-├── IsIdle (BOOL)                           - Operation prepared
-├── IsSuspended (BOOL)                      - Machine suspended from EXECUTE
-├── IsExecute (BOOL)                        - Machine running
-├── IsStopping (BOOL)                       - Transition to STOPPED
-├── IsAborting (BOOL)                       - Transition to ABORTED
-├── IsAborted (BOOL)                        - Machine aborted
-├── IsHolding (BOOL)                        - Transition EXECUTE → HELD
-├── IsHeld (BOOL)                           - Machine held
-├── IsUnHolding (BOOL)                      - Transition HELD → EXECUTE
-├── IsSuspending (BOOL)                     - Transition EXECUTE → SUSPENDED
-├── IsUnSuspending (BOOL)                   - Transition SUSPENDED → EXECUTE
-├── IsResetting (BOOL)                      - Transition STOPPED → IDLE
-├── IsCompleting (BOOL)                     - Transition EXECUTE → COMPLETED
-└── IsCompleted (BOOL)                      - Machine work completed
-
+├── IsClearing (BOOL)                       - Acting state between ABORTED → STOPPED
+├── IsStopped (BOOL)                        - Waiting state STOPPED
+├── IsStarting (BOOL)                       - Acting state between IDLE → EXECUTE
+├── IsIdle (BOOL)                           - Waiting state IDLE
+├── IsSuspended (BOOL)                      - Waiting state SUSPENDED
+├── IsExecute (BOOL)                        - Acting state EXECUTE
+├── IsStopping (BOOL)                       - Acting state between "Ready" → STOPPED
+├── IsAborting (BOOL)                       - Acting state between "Work" → ABORTED
+├── IsAborted (BOOL)                        - Acting state ABORTED
+├── IsHolding (BOOL)                        - Acting state between EXECUTE → HELD
+├── IsHeld (BOOL)                           - Acting state HELD
+├── IsUnHolding (BOOL)                      - Acting state between HELD → EXECUTE
+├── IsSuspending (BOOL)                     - Acting state between EXECUTE → SUSPENDED
+├── IsUnSuspending (BOOL)                   - Acting state between SUSPENDED → EXECUTE
+├── IsResetting (BOOL)                      - Acting state between STOPPED → IDLE
+├── IsCompleting (BOOL)                     - Acting state between EXECUTE → COMPLETED
+└── IsCompleted (BOOL)                      - Acting state COMPLETE
 ```
+
+## Enum
+
+> [!WARNING]
+> The enumeration **`eState`** does **not follow the standard PackML numeric order**.
+
+The values were intentionally reorganized to provide a **more logical progression of states** and **simpler numeric values for debugging, traces, and logs** inside the PLC.  
+This makes state transitions easier to read when monitoring variables or analyzing execution traces.
+
+| Name | Value | Description |
+|-----|-----|-----|
+| NotStarted | 0 | Initial state when the state machine has not yet been initialized. |
+| Aborting | 1 | Transition state triggered by an Abort command or machine fault. |
+| Aborted | 2 | Machine is in an aborted condition and waiting for a Clear command. |
+| Clearing | 3 | Faults are being cleared before returning to the Stopped state. |
+| Stopping | 4 | Controlled stop procedure is executed. |
+| Stopped | 5 | Machine is powered and stationary. Communication with other systems remains active. |
+| Resetting | 6 | Machine prepares the system after a Reset command before entering Idle. |
+| Idle | 7 | Machine is ready to start but not yet executing production. |
+| Starting | 8 | Machine is executing startup procedures before entering Execute. |
+| Execute | 9 | Machine is performing its normal production operation. |
+| Holding | 10 | Controlled transition from Execute to Held state. |
+| Held | 11 | Machine operation is temporarily paused by operator or control logic. |
+| Unholding | 12 | Transition state returning from Held to Execute. |
+| Suspending | 13 | Controlled transition from Execute to Suspended state. |
+| Suspended | 14 | Machine is running but not producing product. |
+| Unsuspending | 15 | Transition state returning from Suspended to Execute. |
+| Completing | 16 | Controlled stop initiated from Execute after production cycle. |
+| Completed | 17 | Production cycle finished. Waiting for Stop command. |
+| ErrorState | 20 | Machine state indicating an internal error in the state system. |
+
