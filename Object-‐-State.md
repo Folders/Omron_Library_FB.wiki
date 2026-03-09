@@ -352,3 +352,22 @@ This makes state transitions easier to read when monitoring variables or analyzi
 | Completed | 17 | Production cycle finished. Waiting for Stop command. |
 | ErrorState | 20 | Machine state indicating an internal error in the state system. |
 
+
+# Function and Function Blocks (FB)
+
+| Function Block | Description |
+|---------------|-------------|
+| State_Config | Configures the state machine behavior and enabled states. |
+| State_SC | Validates the completion of an acting state and performs the transition to the next state. |
+| State_Abort | Sends an "Abort" command to the state machine. |
+| State_Clear | Sends a "Clear" command to exit the Aborted state. |
+| State_Reset | Sends a "Reset" command to move from Stopped to Idle. |
+| State_Start | Sends a "Start" command to begin machine execution. |
+| State_Stop | Sends a "Stop" command to bring the machine to the Stopped state. |
+| State_Hold | Sends a "Hold" command to temporarily pause machine execution. |
+| State_UnHold | Sends an "UnHold" command to resume execution from Held state. |
+| State_Suspend | Sends a "Suspend" command to pause production while keeping the machine ready. |
+| State_UnSuspend | Sends an "UnSuspend" command to return from Suspended to Execute state. |
+| State_Complete | Sends a "Complete" command to finish the production cycle. |
+| State_Summarize | Links a master state machine with slave machines and summarizes their states. |
+
