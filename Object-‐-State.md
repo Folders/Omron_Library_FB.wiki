@@ -406,19 +406,19 @@ end
 | ENO | Output | BOOL | FALSE | Enabled |
 | MyState | In/Out | OBJ\STATE | - | State object |
 | Enable | Input | BOOL | FALSE | Enabled status machine |
-| Use_Aborting | Input | BOOL | FALSE | Use Aborting state |
-| Use_Clearing | Input | BOOL | FALSE | Use Clearing state |
-| Use_Resetting | Input | BOOL | FALSE | Use Resetting state |
-| Use_Starting | Input | BOOL | FALSE | Use Starting state |
-| Use_Stopping | Input | BOOL | FALSE | Use Stopping state |
-| Use_Held | Input | BOOL | FALSE | Use Held state |
-| Use_Holding | Input | BOOL | FALSE | Use Holding state |
-| Use_UnHolding | Input | BOOL | FALSE | Use UnHolding state |
-| Use_Suspended | Input | BOOL | FALSE | Use Suspended state |
-| Use_Suspending | Input | BOOL | FALSE | Use Suspending state |
-| Use_UnSuspending | Input | BOOL | FALSE | Use UnSuspending state |
-| Use_Completing | Input | BOOL | FALSE | Use Completing state |
-| Use_Completed | Input | BOOL | FALSE | Use Completed state |
+| Use_Aborting | Input | BOOL | FALSE | Use "Aborting" state |
+| Use_Clearing | Input | BOOL | FALSE | Use "Clearing" state |
+| Use_Resetting | Input | BOOL | FALSE | Use "Resetting" state |
+| Use_Starting | Input | BOOL | FALSE | Use "Starting" state |
+| Use_Stopping | Input | BOOL | FALSE | Use "Stopping" state |
+| Use_Held | Input | BOOL | FALSE | Use "Held" state |
+| Use_Holding | Input | BOOL | FALSE | Use "Holding" state |
+| Use_UnHolding | Input | BOOL | FALSE | Use "UnHolding" state |
+| Use_Suspended | Input | BOOL | FALSE | Use "Suspended" state |
+| Use_Suspending | Input | BOOL | FALSE | Use "Suspending" state |
+| Use_UnSuspending | Input | BOOL | FALSE | Use "UnSuspending" state |
+| Use_Completed | Input | BOOL | FALSE | Use "Completed" state |
+| Use_Completing | Input | BOOL | FALSE | Use "Completing" state |
 | DisableSuspendToHeld | Input | BOOL | FALSE | Disable the change from "Suspend" to "Held" |
 
 ### Function
