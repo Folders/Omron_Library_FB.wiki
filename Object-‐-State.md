@@ -81,8 +81,137 @@ This separation ensures:
         }
     }
 }%%
+%%{
+    init: {
+        'theme':'neutral',
+        'class': {
+          'hideEmptyMembersBox': 'true'
+        }
+    }
+}%%
 
 classDiagram
+
+namespace Master {
+
+    class State_Config.A {
+        State_Config: ⇆ MyState(STATE)
+        State_Config: ⇥ bool Use_Aborting
+        State_Config: ⇥ bool Use_Clearing
+        State_Config: ⇥ bool Use_Resetting
+        State_Config: ⇥ bool Use_Starting
+        State_Config: ⇥ bool Use_Stopping
+        State_Config: ⇥ bool Use_Held
+        State_Config: ⇥ bool Use_Holding
+        State_Config: ⇥ bool Use_UnHolding
+        State_Config: ⇥ bool Use_Suspended
+        State_Config: ⇥ bool Use_Suspending
+        State_Config: ⇥ bool Use_UnSuspending
+        State_Config: ⇥ bool Use_Completing
+        State_Config: ⇥ bool Use_Completed
+        State_Config: ⇥ bool DisableSuspendToHeld
+    }
+
+    class State_CS.A {
+        State_CS: ⇆ MyState(STATE)
+        State_CS: ⇥ bool StateComplete
+        State_CS: ↦ bool ENO
+    }
+
+    class State_Abort.A {
+        State_Abort: ⇆ MyState(STATE)
+        State_Abort: ⇥ bool EN
+    }
+
+    class State_Clear.A {
+        State_Clear: ⇆ MyState(STATE)
+        State_Clear: ⇥ bool EN
+    }
+
+    class State_XXX.A {
+        State_XXX: ⇆ MyState(STATE)
+        State_XXX: ⇥ bool EN
+    }
+
+    class STATE.A {
+    }
+    
+}
+
+
+namespace Slave {
+
+    class State_Summarize{
+        State_Summarize: ⇆ MySlave(STATE)
+        State_Summarize: ⇆ MyMaster(STATE)
+        State_Summarize: ⇥ bool Enable
+        State_Summarize: ⇥ bool NotUseMaster_Abort
+        State_Summarize: ⇥ bool NotUseMaster_Clear
+        State_Summarize: ⇥ bool NotUseMaster_Reset
+        State_Summarize: ⇥ bool NotUseMaster_Start
+        State_Summarize: ⇥ bool NotUseMaster_Stop
+        State_Summarize: ⇥ bool NotUseMaster_Hold
+        State_Summarize: ⇥ bool NotUseMaster_UnHold
+        State_Summarize: ⇥ bool NotUseMaster_Suspend
+        State_Summarize: ⇥ bool NotUseMaster_Unsuspend
+        State_Summarize: ⇥ bool NotUseMaster_Complete
+        State_Summarize: ⇥ bool Interlock_Aborting
+        State_Summarize: ⇥ bool Interlock_Clear
+        State_Summarize: ⇥ bool Interlock_Reset
+        State_Summarize: ⇥ bool Interlock_Start
+        State_Summarize: ⇥ bool Interlock_Stop
+        State_Summarize: ⇥ bool Interlock_Hold
+        State_Summarize: ⇥ bool Interlock_UnHold
+        State_Summarize: ⇥ bool Interlock_Suspend
+        State_Summarize: ⇥ bool Interlock_Unsuspend
+        State_Summarize: ⇥ bool Interlock_Complete
+    }
+
+    class State_Config.B {
+        State_Config: ⇆ MyState(STATE)
+        State_Config: ⇥ bool Use_Aborting
+        State_Config: ⇥ bool Use_Clearing
+        State_Config: ⇥ bool Use_Resetting
+        State_Config: ⇥ bool Use_Starting
+        State_Config: ⇥ bool Use_Stopping
+        State_Config: ⇥ bool Use_Held
+        State_Config: ⇥ bool Use_Holding
+        State_Config: ⇥ bool Use_UnHolding
+        State_Config: ⇥ bool Use_Suspended
+        State_Config: ⇥ bool Use_Suspending
+        State_Config: ⇥ bool Use_UnSuspending
+        State_Config: ⇥ bool Use_Completing
+        State_Config: ⇥ bool Use_Completed
+        State_Config: ⇥ bool DisableSuspendToHeld
+    }
+
+    class State_CS.B {
+        State_CS: ⇆ MyState(STATE)
+        State_CS: ⇥ bool StateComplete
+        State_CS: ↦ bool ENO
+    }
+
+    class State_Abort.B {
+        State_Abort: ⇆ MyState(STATE)
+        State_Abort: ⇥ bool EN
+    }
+
+    class State_Clear.B {
+        State_Clear: ⇆ MyState(STATE)
+        State_Clear: ⇥ bool EN
+    }
+
+    class State_XXX.B {
+        State_XXX: ⇆ MyState(STATE)
+        State_XXX: ⇥ bool EN
+    }
+
+    class STATE.B {
+    }
+    
+}
+
+
 class eState{
 <<enumeration>>
 0: NotStarted
@@ -106,57 +235,20 @@ class eState{
 20: ErrorState
 }
 
-class State_Config
-State_Config: ⇆ MyState(STATE)
-State_Config: ⇥ bool Use_Aborting
-State_Config: ⇥ bool Use_Clearing
-State_Config: ⇥ bool Use_Resetting
-State_Config: ⇥ bool Use_Starting
-State_Config: ⇥ bool Use_Stopping
-State_Config: ⇥ bool Use_Held
-State_Config: ⇥ bool Use_Holding
-State_Config: ⇥ bool Use_UnHolding
-State_Config: ⇥ bool Use_Suspended
-State_Config: ⇥ bool Use_Suspending
-State_Config: ⇥ bool Use_UnSuspending
-State_Config: ⇥ bool Use_Completing
-State_Config: ⇥ bool Use_Completed
-State_Config: ⇥ bool DisableSuspendToHeld
 
-class State_Summarize
-State_Summarize: ⇆ MySlave(STATE)
-State_Summarize: ⇆ MyMaster(STATE)
-State_Summarize: ⇥ bool Enable
-State_Summarize: ⇥ bool NotUseMaster_Abort
-State_Summarize: ⇥ bool NotUseMaster_Clear
-State_Summarize: ⇥ bool NotUseMaster_Reset
-State_Summarize: ⇥ bool NotUseMaster_Start
-State_Summarize: ⇥ bool NotUseMaster_Stop
-State_Summarize: ⇥ bool NotUseMaster_Hold
-State_Summarize: ⇥ bool NotUseMaster_UnHold
-State_Summarize: ⇥ bool NotUseMaster_Suspend
-State_Summarize: ⇥ bool NotUseMaster_Unsuspend
-State_Summarize: ⇥ bool NotUseMaster_Complete
-State_Summarize: ⇥ bool Interlock_Aborting
-State_Summarize: ⇥ bool Interlock_Clear
-State_Summarize: ⇥ bool Interlock_Reset
-State_Summarize: ⇥ bool Interlock_Start
-State_Summarize: ⇥ bool Interlock_Stop
-State_Summarize: ⇥ bool Interlock_Hold
-State_Summarize: ⇥ bool Interlock_UnHold
-State_Summarize: ⇥ bool Interlock_Suspend
-State_Summarize: ⇥ bool Interlock_Unsuspend
-State_Summarize: ⇥ bool Interlock_Complete
+State_Config.A <--> STATE.A
+State_CS.A --> STATE.A
+STATE.A <-- State_Abort.A
+STATE.A <-- State_Clear.A
+STATE.A <-- State_XXX.A
 
-class State_CmdSC
-State_CmdSC: ⇆ MyState(STATE)
-State_CmdSC: ⇥ bool StateComplete
-
-class State_Cmd
-State_CmdSC: ⇆ MyState(STATE)
-State_CmdSC: ⇥ bool StateComplete
-
-
+State_Config.A <--> State_Summarize
+State_Summarize <--> State_Config.B 
+State_Config.B <--> STATE.B
+State_CS.B --> STATE.B
+STATE.B <-- State_Abort.B
+STATE.B <-- State_Clear.B
+STATE.B <-- State_XXX.B
 
 ```
 
