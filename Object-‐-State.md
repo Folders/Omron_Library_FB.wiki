@@ -371,3 +371,128 @@ This makes state transitions easier to read when monitoring variables or analyzi
 | State_Complete | Sends a "Complete" command to finish the production cycle. |
 | State_Summarize | Links a master state machine with slave machines and summarizes their states. |
 
+***
+
+## State_Config
+Configures the **STATE** object and defines which PackML-inspired states are used by the machine.
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+block-beta
+block
+    columns 2
+    MyState:2
+    Enable:1 ENO:1
+    Use_Aborting:1 space
+    Use_Clearing:1 space
+    Use_Resetting:1 space
+    Use_Starting:1 space
+    Use_Stopping:1 space
+    Use_Held:1 space
+    Use_Holding:1 space
+    Use_UnHolding:1 space
+    Use_Suspended:1 space
+    Use_Suspending:1 space
+    Use_UnSuspending:1 space
+    Use_Completing:1 space
+    Use_Completed:1 space
+    DisableSuspendToHeld:1 space
+end
+```
+
+### Variables
+| Name | In/Out | Data Type | Inital Value | Comment |
+|------|--------|-----------|--------------|---------|
+| ENO | Output | BOOL | FALSE | Enabled |
+| MyState | In/Out | OBJ\STATE | - | State object |
+| Enable | Input | BOOL | FALSE | Enabled status machine |
+| Use_Aborting | Input | BOOL | FALSE | Use Aborting state |
+| Use_Clearing | Input | BOOL | FALSE | Use Clearing state |
+| Use_Resetting | Input | BOOL | FALSE | Use Resetting state |
+| Use_Starting | Input | BOOL | FALSE | Use Starting state |
+| Use_Stopping | Input | BOOL | FALSE | Use Stopping state |
+| Use_Held | Input | BOOL | FALSE | Use Held state |
+| Use_Holding | Input | BOOL | FALSE | Use Holding state |
+| Use_UnHolding | Input | BOOL | FALSE | Use UnHolding state |
+| Use_Suspended | Input | BOOL | FALSE | Use Suspended state |
+| Use_Suspending | Input | BOOL | FALSE | Use Suspending state |
+| Use_UnSuspending | Input | BOOL | FALSE | Use UnSuspending state |
+| Use_Completing | Input | BOOL | FALSE | Use Completing state |
+| Use_Completed | Input | BOOL | FALSE | Use Completed state |
+| DisableSuspendToHeld | Input | BOOL | FALSE | Disable the change from "Suspend" to "Held" |
+
+### Function
+This function block configures the **STATE** object and defines the behavior of the state machine.
+
+- If `Enable` is set to `TRUE`, the state machine is enabled.
+- The selected `Use_...` inputs define which optional states are active in the machine.
+- Disabled states are ignored by the state management.
+- `DisableSuspendToHeld` prevents the transition from **Suspended** to **Held**.
+- The configuration is written into `MyState.Cfg`.
+
+This block must be called to initialize the object before using state commands such as **Start**, **Stop**, **Reset**, or **Abort**.
+
+### Precautions for Correct Use
+- Use only **one** `State_Config` block per `MyState` object.
+- Call this block cyclically with the same `MyState` instance.
+- Enable only the states required by the application.
+- Check that the selected states are consistent with the machine sequence.
+- Configure the object before using any command FB on the same `MyState`.
+
+***
+
+## State_SC
+
+Completes an **acting state** and performs the transition to the next
+wait state.
+
+``` mermaid
+%%{init: {"theme": "neutral"}}%%
+block-beta
+block
+    columns 2
+    State:2
+    StateComplete:1 ENO:1
+end
+```
+
+### Variables
+
+| Name | In/Out | Data Type | Inital Value | Comment |
+|------|--------|-----------|--------------|---------|
+| ENO | Output | BOOL | FALSE | Enabled |
+| MyState | In/Out | OBJ\STATE | - | State object |
+| StateComplete| Input | BOOL | FALSE | Acting state is finished |
+
+
+### Function
+
+This function block is used to **exit an acting state** once the
+associated machine action is finished.
+
+-   When the machine enters an **acting state** (for example `Starting`,
+    `Stopping`, `Holding`, etc.), the PLC program executes the required
+    actions.
+-   When these actions are completed, `StateComplete` must be set to
+    `TRUE`.
+-   The block then sends the **SC (State Complete)** command to the
+    state machine.
+-   The machine transitions from the acting state to the corresponding
+    **wait state**.
+
+Examples of transitions: - `Starting → Execute` - `Stopping → Stopped` -
+`Holding → Held` - `Completing → Completed`
+
+This block ensures that **state transitions occur only when the machine
+action has been completed**.
+
+### Precautions for Correct Use
+
+-   Call this block **only during acting states**.
+-   Trigger `StateComplete` **once the physical or logical action is
+    finished**.
+-   Do not activate `StateComplete` continuously; it should represent
+    the completion of the action.
+-   Use a single `State_SC` block per `STATE` object.
+
+***
