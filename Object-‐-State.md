@@ -496,3 +496,150 @@ action has been completed**.
 -   Use a single `State_SC` block per `STATE` object.
 
 ***
+
+## State_xxx
+
+Sends a **state command** to the `STATE` object.
+
+``` mermaid
+%%{init: {"theme": "neutral"}}%%
+block-beta
+block
+    columns 2
+    MyState:2
+    EN:1 space
+end
+```
+
+### Variables
+
+| Name    | In/Out | Data Type | Inital Value | Comment        |
+|---------|--------|-----------|--------------|----------------|
+| EN      | Input  | BOOL      | FALSE        | Enable command |
+| MyState | In/Out | OBJ       | \-           | State object   |
+
+### Function
+
+This function block sends a **specific command** to the state machine
+when `EN` is set to `TRUE`.
+
+- The command depends on the FB used:
+  - `State_Abort` sends an **Abort** command
+  - `State_Clear` sends a **Clear** command
+  - `State_Reset` sends a **Reset** command
+  - `State_Start` sends a **Start** command
+  - `State_Stop` sends a **Stop** command
+  - `State_Hold` sends a **Hold** command
+  - `State_UnHold` sends an **UnHold** command
+  - `State_Suspend` sends a **Suspend** command
+  - `State_UnSuspend` sends an **UnSuspend** command
+  - `State_Complete` sends a **Complete** command
+
+The block is used to **leave a wait state** and request the related
+transition in the state machine.
+
+### Precautions for Correct Use
+
+- Use the command only when the current state allows the transition.
+- Call the FB with the same `MyState` object cyclically.
+- Use one FB instance per command request.
+- Do not use this block to leave an **acting state**. Use `State_SC` for
+  that.
+
+***
+
+## State_Summarize
+Links a **slave state machine** to a **master state machine** and propagates commands between them.
+
+
+> [!WARNING]  
+> Only **one level of master/slave relationship is supported**.  
+> The system is **not designed for hierarchical chains with three levels or more** (for example: Master → Slave → Sub-Slave).
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+block-beta
+block
+    columns 2
+    MyMaster:2
+    MySlave:2
+    Enable:1 ENO:1
+    NotUseMaster_Abort:1 space
+    NotUseMaster_Clear:1 space
+    NotUseMaster_Reset:1 space
+    NotUseMaster_Start:1 space
+    NotUseMaster_Stop:1 space
+    NotUseMaster_Hold:1 space
+    NotUseMaster_UnHold:1 space
+    NotUseMaster_Suspend:1 space
+    NotUseMaster_Unsuspend:1 space
+    NotUseMaster_Complete:1 space
+    Interlock_Aborting:1 space
+    Interlock_Clearing:1 space
+    Interlock_Resetting:1 space
+    Interlock_Starting:1 space
+    Interlock_Stopping:1 space
+    Interlock_Holding:1 space
+    Interlock_Unholding:1 space
+    Interlock_Suspending:1 space
+    Interlock_Unsuspending:1 space
+    Interlock_Completing:1 space
+end
+```
+
+### Variables
+| Name | In/Out | Data Type | Inital Value | Comment |
+|------|--------|-----------|--------------|---------|
+| ENO | Output | BOOL | FALSE | Enabled |
+| MySlave | In/Out | OBJ\STATE | - | Slave state |
+| MyMaster | In/Out | OBJ\STATE | - | Master state, give order to slave state |
+| Enable | Input | BOOL | FALSE | Enabled link between master and slave |
+| NotUseMaster_Abort | Input | BOOL | FALSE | Not use "Abort" order from master |
+| NotUseMaster_Clear | Input | BOOL | FALSE | Not use "Clear" order from master |
+| NotUseMaster_Reset | Input | BOOL | FALSE | Not use "Reset" order from master |
+| NotUseMaster_Start | Input | BOOL | FALSE | Not use "Start" order from master |
+| NotUseMaster_Stop | Input | BOOL | FALSE | Not use "Stop" order from master |
+| NotUseMaster_Hold | Input | BOOL | FALSE | Not use "Hold" order from master |
+| NotUseMaster_UnHold | Input | BOOL | FALSE | Not use "UnHold" order from master |
+| NotUseMaster_Suspend | Input | BOOL | FALSE | Not use "Suspend" order from master |
+| NotUseMaster_Unsuspend | Input | BOOL | FALSE | Not use "Unsuspend" order from master |
+| NotUseMaster_Complete | Input | BOOL | FALSE | Not use "Complete" order from master |
+| Interlock_Aborting | Input | BOOL | FALSE | The master waits until the slave's "Aborting" state is finished |
+| Interlock_Clearing | Input | BOOL | FALSE | The master waits until the slave's "Clearing" state is finished |
+| Interlock_Resetting | Input | BOOL | FALSE | The master waits until the slave's "Resetting" state is finished |
+| Interlock_Starting | Input | BOOL | FALSE | The master waits until the slave's "Starting" state is finished |
+| Interlock_Stopping | Input | BOOL | FALSE | The master waits until the slave's "Stopping" state is finished |
+| Interlock_Holding | Input | BOOL | FALSE | The master waits until the slave's "Holding" state is finished |
+| Interlock_Unholding | Input | BOOL | FALSE | The master waits until the slave's "Unholding" state is finished |
+| Interlock_Suspending | Input | BOOL | FALSE | The master waits until the slave's "Suspending" state is finished |
+| Interlock_Unsuspending | Input | BOOL | FALSE | The master waits until the slave's "Unsuspending" state is finished |
+| Interlock_Completing | Input | BOOL | FALSE | The master waits until the slave's "Completing" state is finished |
+
+### Function
+This function block links a **master state machine** to a **slave state machine**.
+
+When enabled:
+
+- Commands from the **master** can be propagated to the **slave**.
+- Individual commands can be disabled using the `NotUseMaster_...` inputs.
+- This allows filtering which master commands are forwarded to the slave machine.
+
+The block also provides **state interlocking**:
+
+- When an `Interlock_...` input is enabled, the **master will wait** until the slave finishes the corresponding acting state.
+- This ensures synchronized behavior between machines.
+
+Typical use cases include:
+
+- Machine modules controlled by a main machine
+- Conveyor sections synchronized with a production cell
+- Peripheral equipment following the master machine state.
+
+### Precautions for Correct Use
+- Use only **one master per slave**.
+- Ensure both `MyMaster` and `MySlave` objects are properly configured.
+- Avoid circular links between machines.
+- Use interlocks only when synchronization is required.
+
+***
+
