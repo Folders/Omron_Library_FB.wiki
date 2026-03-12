@@ -257,6 +257,9 @@ General structure
 ``` 
 STATE
 ├── Cfg
+│    ├── Used_Aborting (BOOL)               - State "Aborting" is used
+│    ├── Used_Clearing (BOOL)               - State "Clearing" is used
+│    ├── Used_Stopping (BOOL)               - State "Stopping" is used
 │    ├── Used_Resetting (BOOL)              - State "Resetting" is used
 │    ├── Used_Starting (BOOL)               - State "Starting" is used
 │    ├── Used_Holding (BOOL)                - State "Holding" is used
@@ -265,14 +268,13 @@ STATE
 │    ├── Used_Suspending (BOOL)             - State "Suspending" is used
 │    ├── Used_Suspended (BOOL)              - State "Suspended" is used
 │    ├── Used_UnSuspending (BOOL)           - State "UnSuspended" is used
-│    ├── Used_Aborting (BOOL)               - State "Aborting" is used
-│    ├── Used_Clearing (BOOL)               - State "Clearing" is used
-│    ├── Used_Stopping (BOOL)               - State "Stopping" is used
 │    ├── Used_Completing (BOOL)             - State "Completing" is used
 │    ├── Used_Completed (BOOL)              - State "Completed" is used
 │    ├── Opt_SuspendToHeld (BOOL)           - State can move from "Suspend" to "Held"
 │    └── IsSlave (BOOL)                     - Machine state is a slave
-├── Cmd
+├── Xch
+│    ├── Abort (BOOL)                       - Order to change state to Aborted
+│    ├── Clear (BOOL)                       - Order to change state from Aborted to Stopped
 │    ├── Reset (BOOL)                       - Order to change state from Stopped to IDLE
 │    ├── Start (BOOL)                       - Order to change state from IDLE to Execute
 │    ├── Stop (BOOL)                        - Order to change state to Stopped
@@ -281,43 +283,43 @@ STATE
 │    ├── Suspend (BOOL)                     - Order to change state from Execute to Suspended
 │    ├── UnSuspend (BOOL)                   - Order to change state from Suspended to Execute
 │    ├── Complete (BOOL)                    - Order to change state from Execute to Completed
-│    ├── Abort (BOOL)                       - Order to change state to Aborted
-│    ├── Clear (BOOL)                       - Order to change state from Aborted to Stopped
 │    ├── SC (BOOL)                          - State complete order
 │    └── SC_From (OBJ\eState)               - Change of which states
-├── SlaveCmd
-│    └── (OBJ\State_Command)                - Commands received when object is slave, same as Cmd
+├── XchSlave
+│    └── (OBJ\State_Exchange)               - Commands received when object is slave, same as Cmd
 ├── Sta
 │    ├── Work (BOOL)                        - After Abort
 │    ├── Ready (BOOL)                       - After Stop
-│    └── Run (BOOL)                         - After Idle
+│    ├── Run (BOOL)                         - After Idle
+│    ├── InWait (BOOL)                      - In a waiting state
+│    └── InActing (BOOL)                    - In an acting state
 ├── Lock
 │    ├── Aborting (BOOL)                    - Lock master "Aborting" state
 │    ├── Clearing (BOOL)                    - Lock master "Clearing" state
+│    ├── Stopping (BOOL)                    - Lock master "Stopping" state
 │    ├── Resetting (BOOL)                   - Lock master "Resetting" state
 │    ├── Starting (BOOL)                    - Lock master "Starting" state
-│    ├── Stopping (BOOL)                    - Lock master "Stopping" state
 │    ├── Holding (BOOL)                     - Lock master "Holding" state
 │    ├── UnHolding (BOOL)                   - Lock master "UnHolding" state
 │    ├── Suspending (BOOL)                  - Lock master "Suspending" state
 │    ├── UnSuspending (BOOL)                - Lock master "UnSuspending" state
 │    └── Completing (BOOL)                  - Lock master "Completing" state
 ├── Value (OBJ\eState)                      - Current state value
-├── IsClearing (BOOL)                       - Acting state between ABORTED → STOPPED
-├── IsStopped (BOOL)                        - Waiting state STOPPED
-├── IsStarting (BOOL)                       - Acting state between IDLE → EXECUTE
-├── IsIdle (BOOL)                           - Waiting state IDLE
-├── IsSuspended (BOOL)                      - Waiting state SUSPENDED
-├── IsExecute (BOOL)                        - Acting state EXECUTE
-├── IsStopping (BOOL)                       - Acting state between "Ready" → STOPPED
 ├── IsAborting (BOOL)                       - Acting state between "Work" → ABORTED
 ├── IsAborted (BOOL)                        - Acting state ABORTED
+├── IsClearing (BOOL)                       - Acting state between ABORTED → STOPPED
+├── IsStopping (BOOL)                       - Acting state between "Ready" → STOPPED
+├── IsStopped (BOOL)                        - Waiting state STOPPED
+├── IsResetting (BOOL)                      - Acting state between STOPPED → IDLE
+├── IsIdle (BOOL)                           - Waiting state IDLE
+├── IsStarting (BOOL)                       - Acting state between IDLE → EXECUTE
+├── IsExecute (BOOL)                        - Acting state EXECUTE
 ├── IsHolding (BOOL)                        - Acting state between EXECUTE → HELD
 ├── IsHeld (BOOL)                           - Acting state HELD
 ├── IsUnHolding (BOOL)                      - Acting state between HELD → EXECUTE
 ├── IsSuspending (BOOL)                     - Acting state between EXECUTE → SUSPENDED
+├── IsSuspended (BOOL)                      - Waiting state SUSPENDED
 ├── IsUnSuspending (BOOL)                   - Acting state between SUSPENDED → EXECUTE
-├── IsResetting (BOOL)                      - Acting state between STOPPED → IDLE
 ├── IsCompleting (BOOL)                     - Acting state between EXECUTE → COMPLETED
 └── IsCompleted (BOOL)                      - Acting state COMPLETE
 ```
