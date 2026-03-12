@@ -354,6 +354,7 @@ This makes state transitions easier to read when monitoring variables or analyzi
 | Completed | 17 | Production cycle finished. Waiting for Stop command. |
 | ErrorState | 20 | Machine state indicating an internal error in the state system. |
 
+***
 
 # Function and Function Blocks (FB)
 
@@ -645,3 +646,41 @@ Typical use cases include:
 
 ***
 
+# Sample Programming
+
+## Command Section
+
+The state machine configuration block is not placed in the **Config** section like other objects.  
+Instead, a dedicated **Command** section is created. This section contains both the **state machine configuration** and **all transition conditions**.
+
+![State configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/state/stateConfig.png)
+
+Placing all this information in a single location provides a **complete overview of the machine behavior and state transitions**.
+
+> **Info**  
+> It is recommended to place the **Command** section after the different **Function** sections and before the **Message** section, which handles the machine status information.
+
+
+## Acting State section
+
+After the Command section, a dedicated rung is created for each **acting state**.  
+These rungs follow the naming convention `Cmd_<State>` and each rung contains the **actions that must be executed while the machine is in that state**.
+
+![Acting State](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/state/stateCmd.png)
+
+Organizing the code by machine state improves **readability and maintainability**, making the machine behavior easier to understand during development and troubleshooting.
+
+> **Note**  
+> There are several ways to implement **acting states**.  
+> The example above illustrates the implementation of a **sequence-based logic**.  
+> You can find additional implementation examples in the project, demonstrating different possible patterns.
+
+
+## IAG
+
+In the **IAG project**, you can find a graphical representation of the state machine.  
+This visualization highlights both the **currently active state** and the **state currently in execution**.
+
+This view helps to quickly understand the machine behavior and simplifies **debugging and commissioning**.
+
+![Acting State](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/state/IAG.png)
