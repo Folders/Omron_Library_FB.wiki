@@ -50,7 +50,7 @@ DOOR
 │       └── Unlock (BOOL)            Request to unlock the door
 ├── Sta
 │       ├── Used (BOOL)              Door is enabled in the machine
-│       ├── Active (BOOL)            Door control is active
+│       ├── Ready (BOOL)             Door control is ready to work
 │       ├── Closed (BOOL)            Door is physically closed
 │       ├── Locked (BOOL)            Door is closed and locked
 │       ├── Openable (BOOL)          Door can currently be opened
