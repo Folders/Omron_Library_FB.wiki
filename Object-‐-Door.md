@@ -144,3 +144,115 @@ When commissioning mode is enabled, interlock restrictions may be bypassed for m
 - Incorrect `PowerToLock` configuration may invert locking behavior
 - Commissioning mode must only be used during maintenance or setup
 - If `Enabled` is `FALSE`, the door is ignored by the system
+
+***
+
+## Door_Lock
+
+### Description
+
+`Door_Lock` requests the locking of a door.
+
+The block uses the internal interlock management of the `DOOR` object to safely apply the lock request.
+
+The block is compatible with:
+
+- Simple interlocked doors
+- Safety locking systems
+- Multi-door interlock zones
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+block-beta
+block
+    columns 2
+    MyDoor:2
+    LockRequest:1 ENO:1
+end
+```
+
+### Variables
+
+| Name | In/Out | Data Type | Initial Value | Comment |
+|---|---|---|---|---|
+| ENO | Output | BOOL | FALSE | Door locked |
+| MyDoor | In/Out | OBJ\DOOR | - | Door object |
+| LockRequest | Input | BOOL | FALSE | Locking door request |
+
+### Functioning
+
+When `LockRequest` becomes `TRUE`, the block requests the locking of the door.
+
+The request is transmitted through the internal interlock exchange layer of the `DOOR` object.
+
+`ENO` becomes `TRUE` when the door is considered locked by the object logic.
+
+Depending on the configuration:
+
+- The door may require a closed condition before locking
+- The lock may be blocked by interlock conditions
+- Additional zone conditions may prevent locking
+
+### Precautions for Correct Use
+
+- The door should be physically closed before requesting a lock
+- Interlock conditions may prevent the lock request
+- `ENO` does not directly represent the hardware output state
+- The final lock validation depends on the door configuration block
+
+***
+
+## Door_Unlock
+
+### Description
+
+`Door_Unlock` requests the unlocking of a door.
+
+The block uses the internal interlock management of the `DOOR` object to safely apply the unlock request.
+
+The block is compatible with:
+
+- Simple interlocked doors
+- Safety locking systems
+- Multi-door interlock zones
+
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+block-beta
+block
+    columns 2
+    MyDoor:2
+    UnlockRequest:1 ENO:1
+end
+```
+
+### Variables
+
+| Name | In/Out | Data Type | Initial Value | Comment |
+|---|---|---|---|---|
+| ENO | Output | BOOL | FALSE | Door unlocked |
+| MyDoor | In/Out | OBJ\DOOR | - | Door object |
+| UnlockRequest | Input | BOOL | FALSE | Unlocking door request |
+
+### Functioning
+
+When `UnlockRequest` becomes `TRUE`, the block requests the unlocking of the door.
+
+The request is transmitted through the internal interlock exchange layer of the `DOOR` object.
+
+`ENO` becomes `TRUE` when the door is considered unlocked by the object logic.
+
+Depending on the configuration:
+
+- The unlock may be blocked by interlock conditions
+- Additional zone conditions may prevent unlocking
+- Safety logic may require machine stop conditions before unlocking
+
+### Precautions for Correct Use
+
+- Unlocking a door may create a hazardous condition
+- Safety conditions must be validated before unlocking
+- `ENO` does not directly represent the hardware output state
+- The final unlock validation depends on the door configuration block
+
