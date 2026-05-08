@@ -280,7 +280,8 @@ Always start the diagram with this header:
 - The main object MUST NOT be declared as a Mermaid class.
 - Configuration FBs MUST be placed above the main object.
 - Operation, effect, link, and command FBs MUST be placed below the main object.
-- Optional groups MAY be placed inside Mermaid `namespace`.
+- DO NOT create Mermaid `namespace` automatically.
+- `namespace` blocks are optional and MUST only be created if explicitly requested by the user.
 - Enumerations MAY be represented as Mermaid classes with `<<enumeration>>`.
 
 ---
@@ -301,10 +302,12 @@ ClassName: ⇥ TYPE VariableName
 Example:
 
 ```text
-FlashLamp_Apply: ⇥ eColor Color
+DB_Manager: ⇥ BOOL Enabled
+DB_Manager: ⇥ STRING[32] Name
+DB_Manager: ↦ WORD ErrorID
 ```
 
-This syntax MUST generate a Mermaid class attribute.
+This syntax MUST generate Mermaid class attributes.
 
 ---
 
@@ -316,20 +319,25 @@ Use Mermaid operation syntax for:
 - EtherCAT data
 - IO-Link data
 - Structure exchange variables
+- Object `BASE` structures
 
 Operation syntax:
 
 ```text
-ClassName: ⇥ VariableName(TYPE)
+ClassName: ⇆ VariableName(OBJ\OBJECT_NAME\BASE)
 ```
 
 Example:
 
 ```text
-FlashLamp_Config_XVU: ↦ Output(bool)
+DB_Manager: ⇆ MyDB(OBJ\DB\BASE)
 ```
 
-This syntax MUST generate a Mermaid class operation.
+This syntax MUST generate Mermaid class operations.
+
+Rules:
+- The object `BASE` structure MUST always use operation syntax.
+- `BASE` represents the hardware and exchange structure of the object.
 
 ---
 
@@ -353,8 +361,9 @@ Use Mermaid relationships to represent:
 Example:
 
 ```text
-FlashLamp_Config_XVU <..> FLASHLAMP
-FLASHLAMP <-- FlashLamp_Apply
+DB_Manager <..> DB
+DB <-- DB_Connect_WithMgr
+DB <-- DB_Close_WithMgr
 ```
 
 ---
@@ -367,6 +376,35 @@ FLASHLAMP <-- FlashLamp_Apply
 - Hardware exchange variables SHOULD use operation syntax.
 - Configuration and logical variables SHOULD use attribute syntax.
 - Keep the diagram compact and readable.
+
+---
+
+### Complete Example
+
+```mermaid
+classDiagram
+
+class DB_Manager
+DB_Manager: ⇥ BOOL Enabled
+DB_Manager: ⇥ STRING[32] Name
+DB_Manager: ↦ WORD ErrorID
+DB_Manager: ⇆ MyDB(OBJ\DB\BASE)
+
+class DB_Connect_WithMgr
+DB_Connect_WithMgr: ⇥ BOOL Request
+DB_Connect_WithMgr: ↦ BOOL Connected
+DB_Connect_WithMgr: ↦ BOOL OtherRequest
+DB_Connect_WithMgr: ⇆ MyDB(OBJ\DB\BASE)
+
+class DB_Close_WithMgr
+DB_Close_WithMgr: ⇥ BOOL Request
+DB_Close_WithMgr: ↦ BOOL Disconnected
+DB_Close_WithMgr: ⇆ MyDB(OBJ\DB\BASE)
+
+DB_Manager <..> DB
+DB <-- DB_Connect_WithMgr
+DB <-- DB_Close_WithMgr
+```
 
 
 ---
