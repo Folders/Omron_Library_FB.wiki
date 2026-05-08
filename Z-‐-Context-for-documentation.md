@@ -112,22 +112,25 @@ ONLY the following main headings are allowed:
 '## Precautions for Correct Use
 3. Short technical description
 
+'## Dependencies
+4. List required object dependencies
+
 '## Structure
-4. Draw structure code
+5. Draw structure code
 
 '## Enum
-5. Short technical description
-6. List of values
+6. Short technical description
+7. List of values
 
 '# Function and Function Blocks (FB)
-7. Function block summary table
-8. Detailed documentation for each function and function block
+8. Function block summary table
+9. Detailed documentation for each function and function block
 
 '# Sample Programming
-9. Short technical description
+10. Short technical description
 
 '# IAG
-10. Short technical description
+11. Short technical description with picture of IAG
 
 Rules:
 - MUST keep the exact heading levels defined above
@@ -210,6 +213,28 @@ If information is missing, leave the field empty.
 
 ---
 
+# Dependencies
+
+ALWAYS use the exact columns provided by the user.
+
+Default format:
+
+| FB | Dependency | Description |
+|----|------------|-------------|
+| Door_Open | HMI | Required for operator open command |
+| Door_Close | SAFETY | Required for safe closing validation |
+
+Rules:
+- Do not create the section if there are no dependencies
+- One row per dependency
+- Only list explicit dependencies provided by the user
+- Keep descriptions short and technical
+
+The "Dependencies" section is optional.
+Create it only if at least one FB depends on another object or library.
+
+---
+
 # MERMAID RULES
 
 Use simple Mermaid syntax compatible with Mermaid 8.8 only.
@@ -253,3 +278,22 @@ PNEUMATIC
 └── Xch
          ├── Interlock_In (BOOL)     Interlock IN movement
          └── Interlock_Out (BOOL)    Interlock OUT movement
+
+# NAMESPACE RULES
+
+Each object MUST have its own namespace.
+
+Object base structure naming:
+
+- `OBJ\OBJECT_NAME\BASE`
+
+Example:
+
+- `OBJ\PNEUMATIC\BASE`
+- `OBJ\DOOR\BASE`
+- `OBJ\BUZZER\BASE`
+
+Rules:
+- `BASE` is the root structure of the object.
+- Global variables MUST use the object `BASE` type.
+- FB names MUST NOT include `BASE`.
