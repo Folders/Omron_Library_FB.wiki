@@ -125,11 +125,9 @@ end
 
 It uses the connection name configured in Sysmac Studio DB Connection settings.
 
+![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/db/config.png)
+
 It centralizes the DB connection handling for all connection requester function blocks.
-
-#### Image - DB connection configuration
-
-`[IMAGE: DB_Manager linked with Sysmac Studio DB Connection settings]`
 
 ### Precautions for Correct Use
 
@@ -171,10 +169,6 @@ end
 `Connected` indicates that the connection is available.
 
 `OtherRequest` indicates that another instance needs the DB connection.
-
-#### Image - Simple DB request
-
-`[IMAGE: Simple request using DB_Connect_WithMgr, DB query FB, and DB_Close_WithMgr]`
 
 ### Precautions for Correct Use
 
@@ -223,7 +217,7 @@ The sample below shows the intended sequence for a simple database request.
 2. Execute the database request.
 3. Close the connection with `DB_Close_WithMgr`.
 
-`[IMAGE: Simple DB request sequence]`
+![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/db/sample.png)
 
 # IAG
 
