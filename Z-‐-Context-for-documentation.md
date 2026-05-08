@@ -251,6 +251,126 @@ AVOID:
 
 ---
 
+## Object Block Diagram Rules
+
+These rules apply ONLY to the object-level `## Block diagram` section.
+
+The object-level block diagram MUST use Mermaid `classDiagram`.
+
+Always start the diagram with this header:
+
+```
+%%{
+    init: {
+        'theme':'neutral',
+        'class': {
+          'hideEmptyMembersBox': 'true'
+        }
+    }
+}%%
+```
+
+---
+
+### General Rules
+
+- Each FB MUST be represented as a Mermaid class.
+- The main object MUST be placed in the center of the diagram.
+- The main object name MUST be written in uppercase.
+- The main object MUST NOT be declared as a Mermaid class.
+- Configuration FBs MUST be placed above the main object.
+- Operation, effect, link, and command FBs MUST be placed below the main object.
+- Optional groups MAY be placed inside Mermaid `namespace`.
+- Enumerations MAY be represented as Mermaid classes with `<<enumeration>>`.
+
+---
+
+### Class Rendering Rules
+
+Use Mermaid attribute syntax for:
+- Object parameters
+- Configuration variables
+- Logical variables
+
+Attribute syntax:
+
+```text
+ClassName: ⇥ TYPE VariableName
+```
+
+Example:
+
+```text
+FlashLamp_Apply: ⇥ eColor Color
+```
+
+This syntax MUST generate a Mermaid class attribute.
+
+---
+
+Use Mermaid operation syntax for:
+- Hardware mapped variables
+- Inputs
+- Outputs
+- EtherNet/IP data
+- EtherCAT data
+- IO-Link data
+- Structure exchange variables
+
+Operation syntax:
+
+```text
+ClassName: ⇥ VariableName(TYPE)
+```
+
+Example:
+
+```text
+FlashLamp_Config_XVU: ↦ Output(bool)
+```
+
+This syntax MUST generate a Mermaid class operation.
+
+---
+
+### I/O Direction Symbols
+
+- `⇥` = Input
+- `↦` = Output
+- `⇆` = In/Out
+
+---
+
+### Relationship Rules
+
+Use Mermaid relationships to represent:
+- FB links to objects
+- Master/slave links
+- Object usage
+- Shared structures
+- Optional feature groups
+
+Example:
+
+```text
+FlashLamp_Config_XVU <..> FLASHLAMP
+FLASHLAMP <-- FlashLamp_Apply
+```
+
+---
+
+### Diagram Content Rules
+
+- Keep only useful variables for understanding the architecture.
+- DO NOT display every internal variable.
+- Prefer readability over completeness.
+- Hardware exchange variables SHOULD use operation syntax.
+- Configuration and logical variables SHOULD use attribute syntax.
+- Keep the diagram compact and readable.
+
+
+---
+
 # OBJECT STRUCTURES
 
 Structures are documented using tree representations like:
