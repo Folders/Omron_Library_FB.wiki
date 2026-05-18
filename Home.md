@@ -258,11 +258,10 @@ It also avoids having hundreds of FBs permanently visible inside the completion 
 
 In a normal program, the auto-completion does not directly propose the FBs of the object.
 
-[IMAGE: Completion automatique]
+![Completion automatique](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/home/namespace_1.png)
 
 The FB still exists, but Sysmac Studio does not automatically expose it inside the completion list.
 
----
 
 ## Accessing FBs with the absolute path
 
@@ -276,9 +275,8 @@ Example:
 
 The auto-completion then proposes the FBs inside the object namespace.
 
-[IMAGE: Avec le texte \OBJ\PNEUMATIC\, la complétion automatique me propose les FB de l'objet]
+![Avec le texte \OBJ\PNEUMATIC\, la complétion automatique me propose les FB de l'objet](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/home/namespace_2.png)
 
-After validation, the FB is instantiated using its absolute name.
 
 Example:
 
@@ -286,11 +284,10 @@ Example:
 \OBJ\PNEUMATIC\Pneu_Config_Cylinder_SimpleActing
 ```
 
-[IMAGE: FB avec un type écrit en absolut (\OBJ\PNEUMATIC\Pneu_Config_Cylinder_SimpleActing)]
+![FB with absolute name (\OBJ\PNEUMATIC\Pneu_Config_Cylinder_SimpleActing)](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/home/namespace_3.png)
 
 This method works correctly, but the code becomes visually heavy and more difficult to read.
 
----
 
 ## Include namespace inside the program
 
@@ -302,17 +299,15 @@ Open:
 
 Then add the required namespaces.
 
-[IMAGE: Inclure des namespace dans un programme]
+![Inclure des namespace dans un programme](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/home/namespace_4.png)
 
 Example:
-
 ```text
 OBJ\PNEUMATIC
 OBJ\FLASHLAMP
 OBJ\STATE
 ```
 
----
 
 ## Auto-completion with included namespace
 
@@ -321,11 +316,12 @@ Once the namespace is included:
 - The namespace path is no longer required
 - The completion list becomes cleaner and faster to use
 
-[IMAGE: Complétion automatique sans mettre le chemin]
+
+![Auto completion without path](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/home/namespace_5.png)
 
 The instantiated FB now uses a short readable type name.
 
-[IMAGE: FB instancier avec le namespace inclut]
+![Instantiated FB with short name](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/home/namespace_6.png)
 
 Internally, Sysmac Studio still keeps the absolute path association automatically.
 
