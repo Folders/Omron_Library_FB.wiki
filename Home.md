@@ -1,5 +1,3 @@
-# Home
-
 This documentation describes a set of function blocks built around shared objects.
 
 In Sysmac Studio, an object is a global structure used by several FBs. It contains the command data, status data, messages, and hardware exchange data required by the object. This approach is close to a class concept: the structure is the object instance, and the FBs are the methods used to configure or operate it.
@@ -8,7 +6,7 @@ This architecture helps keep the PLC program modular. A configuration FB links t
 
 The project is not distributed as a Sysmac Studio library. The objects are copied directly into the target project. This keeps the function blocks editable, makes debugging easier, and allows project-specific modifications when required.
 
-## Available objects
+### Available objects
 
 | Object | Description |
 |--------|-------------|
@@ -19,78 +17,61 @@ The project is not distributed as a Sysmac Studio library. The objects are copie
 | BUZZER | Controls buzzer effects and priorities. |
 | VIBRATOR | Controls vibrating bowl or rail devices. |
 
-[IMAGE: Global view of available objects inside source project]
-
 ---
 
 # 1. Import object files
 
-## Open the source project
+### Open the source project
 
 Open the project containing the required objects.
 
----
-
-## Copy required FBs
+### Copy required FBs
 
 Right-click one FB from the object to import.
 
 Select:
-
-```text
-Select and Copy Multiple Items
-```
-
 ![Right click on FB with "Select and Copy Multiple Items"](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/home/copy.png)
 
 
----
-
-## Select required elements
+### Select required elements
 
 Select all FBs required by the object.
 
 In `Reference`, select:
-
 ```text
 Include POU, global variable, and data type
 ```
 
 Click:
-
 ```text
 Copy
 ```
 
-[IMAGE: Multiple item selection window with required FBs selected]
+![Multiple item selection window with required FBs selectedu](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/home/selectFB.png)
 
----
 
-## Paste into target project
+### Paste into target project
 
 In the target project, right-click `POUs`.
 
 Select:
-
 ```text
 Paste Multiple Items
 ```
 
-[IMAGE: Paste Multiple Items menu]
+![Paste Multiple Items menu](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/home/paste.png)
 
----
 
-## Validate imported objects
+### Validate imported objects
 
 The selected FBs are added to the target project with the required data types and dependencies.
-
 If all dependencies are selected, the project compiles without errors.
 
-[IMAGE: Imported FBs inside target project]
-
-[IMAGE: Imported structures inside Data Types]
+![Imported structures inside Data Types](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/home/imported.png)
 
 The imported elements remain fully editable inside the target project.
+
+***
 
 # 2. Instantiate required objects in Global Variables
 
