@@ -29,7 +29,8 @@ Open the project containing the required objects.
 
 Right-click one FB from the object to import.
 
-Select:
+Select `Select and Copy Multiple Items`:
+
 ![Right click on FB with "Select and Copy Multiple Items"](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/home/copy.png)
 
 
@@ -42,10 +43,7 @@ In `Reference`, select:
 Include POU, global variable, and data type
 ```
 
-Click:
-```text
-Copy
-```
+Click `Copy`:
 
 ![Multiple item selection window with required FBs selectedu](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/home/selectFB.png)
 
@@ -54,10 +52,7 @@ Copy
 
 In the target project, right-click `POUs`.
 
-Select:
-```text
-Paste Multiple Items
-```
+Select `Paste Multiple Items`:
 
 ![Paste Multiple Items menu](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/home/paste.png)
 
@@ -89,18 +84,6 @@ All these FBs exchange information through the same object instance.
 
 Without an instance, the FBs cannot share states, commands, messages, or hardware information.
 
-The Global Variables table becomes the list of all physical devices used by the machine:
-- Cylinders
-- Sensors
-- Lamps
-- Doors
-- Vibrators
-- States
-- HMI objects
-
-[IMAGE: Global variables table with multiple object instances]
-
----
 
 ## Object instance declaration
 
@@ -108,21 +91,13 @@ Each line creates one object instance.
 
 Example:
 
-```iecst
-VAR_GLOBAL
+![Global variables table with multiple object instances](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/home/global.png)
 
-    Pneu_Feeder_Vacuum     : OBJ\PNEUMATIC\BASE;
-    Sensor_Selector_Left   : OBJ\SENSOR\BASE;
-    HMI_LampSet            : OBJ\FLASHLAMP\BASE;
-
-END_VAR
-```
-
-[IMAGE: Example of declared object instances]
+We will examine each column of the Global Variables table.
 
 ---
 
-## Name
+### Name
 
 The instance name must clearly describe the equipment function.
 
@@ -173,11 +148,10 @@ FlashLamp_Packout_Main
 
 This simplifies object filtering with auto-completion.
 
-[IMAGE: Auto-completion with grouped object names]
 
 ---
 
-## Data Type
+### Data Type
 
 The data type defines the object type.
 
@@ -217,11 +191,9 @@ Incorrect:
 OBJ\PNEUMATIC\Config
 ```
 
-[IMAGE: Correct BASE object selection inside Data Types]
-
 ---
 
-## Retain
+### Retain
 
 Objects should normally not use `Retain`.
 
@@ -233,15 +205,14 @@ Incorrect retain usage may create:
 - Invalid commands
 - Unexpected machine behavior
 
-Some objects may require retention.
+> [!IMPORTANT]
+> Some objects may require retention.
+> These cases are documented individually inside the related object documentation.
 
-These cases are documented individually inside the related object documentation.
-
-[IMAGE: Retain column disabled for objects]
 
 ---
 
-## Comment
+### Comment
 
 The comment field can contain:
 - Equipment role
@@ -259,7 +230,6 @@ Vacuum to take pin from vibrator (Q21)
 
 This keeps the instance name readable while preserving the electrical mapping information.
 
-[IMAGE: Comment examples in Global Variables table]
 
 # 3. Add required namespaces in programs
 
