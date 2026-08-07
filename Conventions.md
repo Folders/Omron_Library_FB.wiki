@@ -7,13 +7,36 @@ This document outlines the naming conventions used for variables, function block
 - **PascalCase** is used for Function Block I/O and Function Block names.
 - **camelCase** is used for internal variables.
 - **Screaming_Snake_Case** is used for constants.
-
 ### Function Block I/O Naming
 
-- Inputs, outputs, and in-out variables of function blocks must follow the PascalCase convention.
-- Example:
-  - `TemperatureSensor`
-  - `MotorSpeed`
+Function block I/O variables follow the **PascalCase** convention.
+
+Variables that require hardware or network mapping shall use a dedicated prefix. The prefix identifies the source of the mapped data, making hardware interfaces immediately recognizable within the function block.
+
+Only mapped variables shall use these prefixes. Logical variables, commands, configuration parameters, and status variables shall not use any prefix.
+
+| Prefix | Source | Example |
+|--------|--------|---------|
+| `IO_` | Local PLC I/O | Digital or analog signals mapped to the local PLC I/O. |
+| `S_` | Safety I/O | Variables mapped from the Safety CPU or Safety I/O. |
+| `EC_` | EtherCAT | Variables mapped from an EtherCAT slave device. |
+| `EIP_` | EtherNet/IP | Variables exchanged through an EtherNet/IP connection. |
+| `IOL_` | IO-Link | Process data mapped from an IO-Link device. |
+
+Examples of standard variables:
+
+- `Enable`
+- `VelocityRef`
+- `Reset`
+
+Examples of mapped variables:
+
+- `IO_StartButton`
+- `IO_Pressure`
+- `S_EStop`
+- `EC_StatusWord`
+- `EIP_RunCommand`
+- `IOL_ProcessData`
 
 ### Internal Variable Naming
 
