@@ -18,7 +18,7 @@ Only mapped variables shall use these prefixes. Logical variables, commands, con
 | Prefix | Source | Example |
 |--------|--------|---------|
 | `IO_` | Local PLC I/O | Digital or analog signals mapped to the local PLC I/O. |
-| `S_` | Safety I/O | Variables mapped from the Safety CPU or Safety I/O. |
+| `SF_` | Safety I/O | Variables mapped from the Safety CPU or Safety I/O. |
 | `EC_` | EtherCAT | Variables mapped from an EtherCAT slave device. |
 | `EIP_` | EtherNet/IP | Variables exchanged through an EtherNet/IP connection. |
 | `IOL_` | IO-Link | Process data mapped from an IO-Link device. |
