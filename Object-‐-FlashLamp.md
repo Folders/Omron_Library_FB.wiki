@@ -1,4 +1,4 @@
-# Description of object
+# Object description
 
 The **FlashLamp** object is designed to manage flashing lamps with different hardware configurations and predefined effects. It operates similarly to the **Buzzer** object, with priority-based effect selection.
 
@@ -12,18 +12,18 @@ Each configuration adapts to the specific communication and control protocol req
 
 The system is managed through three main function blocks:
 
-- **FlashLamp_Apply**: Defines the color, effect, and rank of a flashing lamp instance. When multiple instances are active on the same object, the instance with the lowest rank is applied.
+- **FL_Apply**: Defines the color, effect, and rank of a flashing lamp instance. When multiple instances are active on the same object, the instance with the lowest rank is applied.
 - **FL_ColorEffect**: A set of 16 predefined models combining:
    - Color: Red, Blue, Green, Orange
    - Effect: Steady, Flashing, Rotating, Blinking
    - Provides quick and easy effect configuration without manual parameterization.
-- **FlashLamp_Link**: Allows a Slave lamp to replicate the effect of a Master lamp while maintaining the priority system.
+- **FL_Link**: Allows a Slave lamp to replicate the effect of a Master lamp while maintaining the priority system.
 
 The FlashLamp object provides a structured and scalable approach to managing visual alerts in industrial automation systems.
 
 
 
-## Bloc Diagram
+## Block diagram
 
 ```mermaid
 %%{
@@ -61,25 +61,38 @@ class eEffect{
 6: Level
 }
 
-class FlashLamp_Config_XVU
-FlashLamp_Config_XVU: ⇥ bool Commissioning
-FlashLamp_Config_XVU: ↦ bool Output
-FlashLamp_Config_XVU: ⇆ MyFlashLamp(FLASHLAMP)
+class FL_Config_XVU
+FL_Config_XVU: ⇥ bool Commissioning
+FL_Config_XVU: ↦ bool Output
+FL_Config_XVU: ⇆ MyFlashLamp(FLASHLAMP)
 
-class FlashLamp_Config_RGB
-FlashLamp_Config_RGB: ⇥ bool Commissioning
-FlashLamp_Config_RGB: ↦ bool Red
-FlashLamp_Config_RGB: ↦ bool Green
-FlashLamp_Config_RGB: ↦ bool Blue
-FlashLamp_Config_RGB: ⇆ MyFlashLamp(FLASHLAMP)
+class FL_Config_RGB
+FL_Config_RGB: ⇥ bool Commissioning
+FL_Config_RGB: ↦ bool Red
+FL_Config_RGB: ↦ bool Green
+FL_Config_RGB: ↦ bool Blue
+FL_Config_RGB: ⇆ MyFlashLamp(FLASHLAMP)
 
 
-class FlashLamp_Config_BNI_Nstacks
-FlashLamp_Config_BNI_Nstacks: ⇥ bool Commissioning
-FlashLamp_Config_BNI_Nstacks: ↦ BYTE[0..1] Output
-FlashLamp_Config_BNI_Nstacks: ⇆ MyFL_Up(FLASHLAMP)
-FlashLamp_Config_BNI_Nstacks: ⇆ MyFL_Middle(FLASHLAMP)
-FlashLamp_Config_BNI_Nstacks: ⇆ MyFL_Low(FLASHLAMP)
+class FL_Config_Virtual
+FL_Config_Virtual: ⇥ bool Enable
+FL_Config_Virtual: ⇥ bool Commissioning
+FL_Config_Virtual: ⇆ MyFL(FLASHLAMP)
+
+class FL_Config_Banner_ProIndicator
+FL_Config_Banner_ProIndicator: ⇥ bool Enable
+FL_Config_Banner_ProIndicator: ⇥ bool Commissioning
+FL_Config_Banner_ProIndicator: ⇆ MyFL(FLASHLAMP)
+FL_Config_Banner_ProIndicator: ⇆ IOL_Output_Data01(BYTE[0..1])
+FL_Config_Banner_ProIndicator: ⇆ IOL_Output_Data02(BYTE[0..1])
+
+
+class FL_Config_BNI_3stacks
+FL_Config_BNI_3stacks: ⇥ bool Commissioning
+FL_Config_BNI_3stacks: ↦ BYTE[0..1] Output
+FL_Config_BNI_3stacks: ⇆ MyFL_Up(FLASHLAMP)
+FL_Config_BNI_3stacks: ⇆ MyFL_Middle(FLASHLAMP)
+FL_Config_BNI_3stacks: ⇆ MyFL_Low(FLASHLAMP)
 
 namespace WithLevel {
 
@@ -91,44 +104,46 @@ namespace WithLevel {
     FlashLamp_Config_Modlight_Nstacks: ⇆ MyFL_StackN(FLASHLAMP)
     }
 
-    class FlashLamp_Level{
-    FlashLamp_Level: ⇥ REAL Progress
-    FlashLamp_Level: ⇥ USINT Rank
-    FlashLamp_Level: ⇥ eColor ColorFilling
-    FlashLamp_Level: ⇥ eColor ColorEmpty
-    FlashLamp_Level: ⇆ MyFL_Stack1(FLASHLAMP)
-    FlashLamp_Level: ⇆ MyFL_Stack2(FLASHLAMP)
+    class FL_Level{
+    FL_Level: ⇥ REAL Progress
+    FL_Level: ⇥ USINT Rank
+    FL_Level: ⇥ eColor ColorFilling
+    FL_Level: ⇥ eColor ColorEmpty
+    FL_Level: ⇆ MyFL_Stack1(FLASHLAMP)
+    FL_Level: ⇆ MyFL_Stack2(FLASHLAMP)
     }
 }
 
-class FlashLamp_Link
-FlashLamp_Link: ⇥ bool Enabled
-FlashLamp_Link: ⇆ MyMaster(FLASHLAMP)
-FlashLamp_Link: ⇆ MySlave(FLASHLAMP)
+class FL_Link
+FL_Link: ⇥ bool Enabled
+FL_Link: ⇆ MyMaster(FLASHLAMP)
+FL_Link: ⇆ MySlave(FLASHLAMP)
 
 
-class FlashLamp_Apply
-FlashLamp_Apply: ⇥ USINT Rank
-FlashLamp_Apply: ⇥ eColor Color
-FlashLamp_Apply: ⇥ eEffect Effect
-FlashLamp_Apply: ⇆ MyFlashLamp(FLASHLAMP)
+class FL_Apply
+FL_Apply: ⇥ USINT Rank
+FL_Apply: ⇥ eColor Color
+FL_Apply: ⇥ eEffect Effect
+FL_Apply: ⇆ MyFlashLamp(FLASHLAMP)
 
 class FL_ColorEffect
 FL_ColorEffect: ⇥ USINT Rank
 FL_ColorEffect: ⇆ MyFlashLamp(FLASHLAMP)
 
 
-    FlashLamp_Config_XVU <..> FLASHLAMP
-    FlashLamp_Config_RGB <..> FLASHLAMP
-    FlashLamp_Config_BNI_Nstacks<..> FLASHLAMP
+    FL_Config_XVU <..> FLASHLAMP
+    FL_Config_RGB <..> FLASHLAMP
+    FL_Config_Virtual <..> FLASHLAMP
+    FL_Config_Banner_ProIndicator <..> FLASHLAMP
+    FL_Config_BNI_3stacks<..> FLASHLAMP
     FlashLamp_Config_Modlight_Nstacks <..> FLASHLAMP
 
-    FlashLamp_Link  <--  FlashLamp_Config_XVU
-    FlashLamp_Link -->  FlashLamp_Config_RGB 
+    FL_Link  <--  FL_Config_XVU
+    FL_Link -->  FL_Config_RGB 
 
-    FLASHLAMP<-- FlashLamp_Apply
+    FLASHLAMP<-- FL_Apply
     FLASHLAMP<-- FL_ColorEffect
-    FLASHLAMP<-- FlashLamp_Level
+    FLASHLAMP<-- FL_Level
 ```
 
 ## Structure
@@ -158,8 +173,8 @@ FLASHLAMP
 
 - Ensure that the selected hardware configuration matches the actual device used (Schneider, Balluff, Murr, or Generic RGB).
 - Verify that only one hardware configuration flag is set to **TRUE** to avoid conflicting settings.
-- When using **FlashLamp_Apply**, ensure that rank values are properly managed. Lower rank values take priority over higher ones.
-- Avoid setting multiple instances of **FlashLamp_Apply** with the same rank on the same object, as behavior may become unpredictable.
+- When using **FL_Apply**, ensure that rank values are properly managed. Lower rank values take priority over higher ones.
+- Avoid setting multiple instances of **FL_Apply** with the same rank on the same object, as behavior may become unpredictable.
 - When using **FL_ColorEffect**, ensure that the predefined effects match the application requirements.
 - In level mode, the **Progress** parameter should be within the range of **0 to 100%** to ensure proper brightness or effect display.
 - Regularly monitor the **Fault** status in **Flashlamp_Status** to detect any hardware or communication issues.
@@ -180,35 +195,37 @@ In commissioning mode, it is possible to take control of the color and effect se
 
 # Function and Function Blocks (FB)
 
-| **Function Block**           | **Category**     | **Description**                                                                 |
-|-----------------------------|-----------------|-----------------------------------------------------------------------------|
-| **FlashLamp_Config_RGB**     | Configuration   | Configures a flash lamp with **RGB outputs** for independent color control.  |
-| **FlashLamp_Config_XVU**     | Configuration   | Configures a **Schneider Harmony XVUC29P** lamp, controlled via **PWM output**.  |
-| **FlashLamp_Config_BNI_3stacks** | Configuration   | Configures a **Balluff BNI IOL-8xx** lamp with **three-stack control via IO-Link**. |
-| **FlashLamp_Config_Modlight_Nstacks** | Configuration   | Configures a **Murr MODLIGHT60 Pro** lamp with **2 to 5 stack layers** via **IO-Link**. |
-| **FlashLamp_Link**           | Linking         | Synchronizes a **Slave** flash lamp with a **Master**, replicating its effects while respecting priorities. |
-| **FlashLamp_Apply**          | Effect Control  | Applies a **color and effect** to a flash lamp while managing **priority levels**. |
-| **FL_RedSteady**             | Predefined Effect | Activates a **red steady light** if the **Rank** allows it.  |
-| **FL_RedFlashing**           | Predefined Effect | Activates a **red flashing light** if the **Rank** allows it.  |
-| **FL_RedBlinking**           | Predefined Effect | Activates a **red blinking light** if the **Rank** allows it.  |
-| **FL_RedRotating**           | Predefined Effect | Activates a **red rotating light** if the **Rank** allows it.  |
-| **FL_BlueSteady**             | Predefined Effect | Activates a **blue steady light** if the **Rank** allows it.  |
-| **FL_BlueFlashing**           | Predefined Effect | Activates a **blue flashing light** if the **Rank** allows it.  |
-| **FL_BlueBlinking**           | Predefined Effect | Activates a **blue blinking light** if the **Rank** allows it.  |
-| **FL_BlueRotating**           | Predefined Effect | Activates a **blue rotating light** if the **Rank** allows it.  |
-| **FL_GreenSteady**             | Predefined Effect | Activates a **green steady light** if the **Rank** allows it.  |
-| **FL_GreenFlashing**           | Predefined Effect | Activates a **green flashing light** if the **Rank** allows it.  |
-| **FL_GreenBlinking**           | Predefined Effect | Activates a **green blinking light** if the **Rank** allows it.  |
-| **FL_GreenRotating**           | Predefined Effect | Activates a **green rotating light** if the **Rank** allows it.  |
-| **FL_OrangeSteady**             | Predefined Effect | Activates a **orange steady light** if the **Rank** allows it.  |
-| **FL_OrangeFlashing**           | Predefined Effect | Activates a **orange flashing light** if the **Rank** allows it.  |
-| **FL_OrangeBlinking**           | Predefined Effect | Activates a **orange blinking light** if the **Rank** allows it.  |
-| **FL_OrangeRotating**           | Predefined Effect | Activates a **orange rotating light** if the **Rank** allows it.  |
-| **FlashLamp_Level**          | Level Display   | Displays a **progressive filling effect** on a **multi-stack flash lamp** based on a level percentage. 
+| Function Block | Description |
+|---------------|-------------|
+| **FL_Config_RGB** | Configures a flash lamp controlled by three RGB outputs. |
+| **FL_Config_XVU** | Configures a Schneider Harmony XVUC29P lamp controlled by PWM. |
+| **FL_Config_BNI_3stacks** | Configures a Balluff BNI IOL-8xx lamp with three IO-Link controlled segments. |
+| **FL_Config_Modlight_Nstacks** | Configures a Murr MODLIGHT60 Pro lamp with 2 to 5 stack layers over IO-Link. |
+| **FL_Config_Banner_ProIndicator** | Configures a Banner Pro Indicator controlled through IO-Link data. |
+| **FL_Config_Virtual** | Configures a virtual flash lamp used as a common command source for linked lamps. |
+| **FL_Link** | Applies the command of a Master flash lamp to a Slave flash lamp while respecting priorities. |
+| **FL_Apply** | Applies a color and effect to a flash lamp with rank-based priority. |
+| **FL_RedSteady** | Applies the predefined red steady effect. |
+| **FL_RedFlashing** | Applies the predefined red flashing effect. |
+| **FL_RedBlinking** | Applies the predefined red blinking effect. |
+| **FL_RedRotating** | Applies the predefined red rotating effect. |
+| **FL_BlueSteady** | Applies the predefined blue steady effect. |
+| **FL_BlueFlashing** | Applies the predefined blue flashing effect. |
+| **FL_BlueBlinking** | Applies the predefined blue blinking effect. |
+| **FL_BlueRotating** | Applies the predefined blue rotating effect. |
+| **FL_GreenSteady** | Applies the predefined green steady effect. |
+| **FL_GreenFlashing** | Applies the predefined green flashing effect. |
+| **FL_GreenBlinking** | Applies the predefined green blinking effect. |
+| **FL_GreenRotating** | Applies the predefined green rotating effect. |
+| **FL_OrangeSteady** | Applies the predefined orange steady effect. |
+| **FL_OrangeFlashing** | Applies the predefined orange flashing effect. |
+| **FL_OrangeBlinking** | Applies the predefined orange blinking effect. |
+| **FL_OrangeRotating** | Applies the predefined orange rotating effect. |
+| **FL_Level** | Displays a progressive level using two flash lamp stack objects. |
 
 ***
 
-## FlashLamp_Config_RGB
+## FL_Config_RGB
 This function block configures a flash lamp with **RGB outputs**. It allows independent control of the **Red, Green, and Blue** light outputs.
 
 ```mermaid
@@ -250,7 +267,7 @@ This FB is specifically designed for **generic RGB configurations**, where three
 
 ***
 
-## FlashLamp_Config_XVU
+## FL_Config_XVU
 This function block configures a **Schneider Harmony XVUC29P** flash lamp. The **color and effect** are controlled through a **PWM output**.
 
 ```mermaid
@@ -287,8 +304,8 @@ This FB is specifically designed for the **Schneider Harmony XVUC29P** lamp, ens
 
 ***
 
-## FlashLamp_Config_BNI_3stacks
-This function block configures a **Schneider Harmony XVUC29P** flash lamp. The **color and effect** are controlled through a **PWM output**.
+## FL_Config_BNI_3stacks
+This function block configures a **Balluff BNI IOL-8xx** flash lamp. The **color and effect** are controlled through **IO-Link data**.
 
 ```mermaid
 %%{init: {"theme": "neutral"}}%%
@@ -400,7 +417,83 @@ This FB is specifically designed for **Murr MODLIGHT60 Pro** lamps with a **stac
 
 ***
 
-## FlashLamp_Link
+## FL_Config_Banner_ProIndicator
+
+This function block configures a **Banner Pro Indicator** flash lamp. The color and effect are controlled through **IO-Link data**.
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+block-beta
+block
+    columns 2
+    MyFL:2
+    IOL_Output_Data01:2
+    IOL_Output_Data02:2
+    Enable:1 ENO:1
+    Commissioning:1 space
+end
+```
+
+### Variables
+
+| Name | In/Out | Data Type | Comment |
+|------|--------|-----------|---------|
+| **ENO** | Output | BOOL | Config is enabled |
+| **MyFL** | In/Out | OBJ\FLASHLAMP\BASE | Flash lamp object |
+| **IOL_Output_Data01** | In/Out | ARRAY[0..1] OF BYTE | Datas output WORD 1 |
+| **IOL_Output_Data02** | In/Out | ARRAY[0..1] OF BYTE | Datas output WORD 2 |
+| **Enable** | Input | BOOL | Use the flash lamp |
+| **Commissioning** | Input | BOOL | Put object in commissioning |
+
+### Function
+
+- **Enable** enables the flash lamp object.
+- **Commissioning** puts the object in commissioning mode.
+- **IOL_Output_Data01** and **IOL_Output_Data02** contain the IO-Link command data generated from the flash lamp color and effect commands.
+
+### Precautions for Correct Use
+
+- Map **IOL_Output_Data01** and **IOL_Output_Data02** to the corresponding Banner Pro Indicator IO-Link output data.
+
+***
+
+## FL_Config_Virtual
+
+This function block configures a **virtual flash lamp** used to apply common effects to multiple flash lamps through **FL_Link**, while allowing individual effects to be applied directly to each lamp.
+
+```mermaid
+%%{init: {"theme": "neutral"}}%%
+block-beta
+block
+    columns 2
+    MyFL:2
+    Enable:1 ENO:1
+    Commissioning:1 space
+end
+```
+
+### Variables
+
+| Name | In/Out | Data Type | Comment |
+|------|--------|-----------|---------|
+| **ENO** | Output | BOOL | Config is enabled |
+| **MyFL** | In/Out | OBJ\FLASHLAMP\BASE | Flash lamp object |
+| **Enable** | Input | BOOL | Use the flash lamp |
+| **Commissioning** | Input | BOOL | Put object in commissioning |
+
+### Function
+
+- Apply common effects to the virtual flash lamp.
+- Use **FL_Link** to distribute the virtual lamp command to physical flash lamps.
+- Individual effects can still be applied directly to a physical flash lamp and are handled by the existing rank priority system.
+
+### Precautions for Correct Use
+
+- Use **FL_Link** between the virtual flash lamp and each physical flash lamp that must receive the common command.
+
+***
+
+## FL_Link
 This function block links a **Master** flash lamp to a **Slave** flash lamp, ensuring that the **Slave** replicates the effect of the **Master** while maintaining priority control.
 
 ```mermaid
@@ -432,12 +525,12 @@ This FB ensures that the **Slave** flash lamp mirrors the state of the **Master*
 ### Precautions for Correct Use
 - Ensure that the **Master flash lamp** is properly configured before enabling the link.
 - The **Slave** flash lamp should not be controlled by another function block while linked to the Master.
-- If multiple FlashLamp_Link instances are used, verify that they do not create conflicting links.
+- If multiple FL_Link instances are used, verify that they do not create conflicting links.
 - Always test the **linking behavior** in commissioning mode before deployment.
 
 ***
 
-## FlashLamp_Apply
+## FL_Apply
 This function block applies a **color and effect** to a flash lamp while managing **priority levels**. If multiple effects are applied to the same lamp, the one with the **lowest rank value** will be displayed.
 
 ```mermaid
@@ -474,7 +567,7 @@ end
 This FB ensures that only the **highest priority effect** is displayed when multiple effects are active.
 
 ### Precautions for Correct Use
-- Ensure that multiple **FlashLamp_Apply** instances do not have the same **Rank** on the same lamp to avoid conflicts.
+- Ensure that multiple **FL_Apply** instances do not have the same **Rank** on the same lamp to avoid conflicts.
 - **Rank values** should be within the range **1 to 125**, with **lower values having higher priority**.
 - If an effect is no longer needed, **disable the Active input** to free up priority for other effects.
 - Always test effect priority and transitions in commissioning mode before full operation.
@@ -518,13 +611,13 @@ This FB ensures a **quick and standardized application** of common light effects
 ### Precautions for Correct Use
 - Ensure that multiple **FL_ColorEffect** instances do not have the same **Rank** on the same lamp to avoid conflicts.
 - **Rank values** should be within the range **1 to 125**, with **lower values having higher priority**.
-- These blocks are designed for quick deployment—if customization is needed, use **FlashLamp_Apply** instead.
+- These blocks are designed for quick deployment—if customization is needed, use **FL_Apply** instead.
 - Always test effect priority and transitions in commissioning mode before full operation.
 
 
 ***
 
-## FlashLamp_Level
+## FL_Level
 This function block displays a **progressive filling effect** on a **multi-stack flash lamp**, allowing for a **level-based visualization**.
 
 ```mermaid
@@ -565,13 +658,13 @@ end
 This FB allows for **real-time visualization** of progress levels using stacked flash lamps.
 
 ### Precautions for Correct Use
-- Ensure that multiple **FlashLamp_Level** instances do not have the same **Rank** on the same lamp to avoid conflicts.
+- Ensure that multiple **FL_Level** instances do not have the same **Rank** on the same lamp to avoid conflicts.
 - **Rank values** should be within the range **1 to 125**, with **lower values having higher priority**.
 - If the **Progress** is **0%**, all stacks will be in **ColorEmpty**; if **100%**, all will be in **ColorFilling**.
 - Always test effect priority and transitions in commissioning mode before full operation.
 
 > [!WARNING]  
-> The **FlashLamp_Level** function only works with **FlashLamp_Config_Modlight**.
+> The **FL_Level** function only works with **FlashLamp_Config_Modlight**.
 > - Ensure that it is applied to the **first stack** of the module.
 > - If the level effect has a **higher priority**, it will be activated and will **disable all other stacks**.
 > - Lower priority effects on different stacks will be overridden when a higher priority level effect is active.
@@ -580,6 +673,14 @@ This FB allows for **real-time visualization** of progress levels using stacked 
 ***
 
 # Sample Programming
+
+A virtual flash lamp can be used as a common command source and linked to several physical flash lamps:
+
+![Virtual configuration](https://github.com/Folders/Omron_Library_FB/blob/Prototype/Documents/images/flashlamp/virtual_config.png)
+
+Effects applied to the virtual flash lamp are distributed to the linked lamps, while a specific lamp can still receive its own effect:
+
+![Virtual effect application](https://github.com/Folders/Omron_Library_FB/blob/Prototype/Documents/images/flashlamp/virtual_apply.png)
 
 An example of a flash lamp configuration, with the choice of the number of elements. There is also a link between stack 3 and 4:
 ![Configuration](https://github.com/Folders/Omron_Library_FB/blob/master/Documents/images/flashlamp/config.png)
